@@ -80,7 +80,6 @@ extension Markdown.Syntax {
 
       // MARK: - Prefix
       case .heading:
-        ///
         return Regex(
           #/
           ^[\s]{0,3}

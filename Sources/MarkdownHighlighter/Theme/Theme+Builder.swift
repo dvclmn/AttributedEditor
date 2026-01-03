@@ -52,12 +52,27 @@ func Syntax(
   Syntax(syntax, build: build)
 }
 
-func Headings(build: (Int, inout StyleRoles) -> Void) -> [SyntaxRoleDef] {
-  let defs: [SyntaxRoleDef]
-  for heading in Markdown.Syntax.allHeadings {
-    guard let level = heading.headingLevel else { continue }
-    let newDef = SyntaxRoleDef(heading, roles: <#T##StyleRoles#>)
-    defs.append(<#T##newElement: SyntaxRoleDef##SyntaxRoleDef#>)
-//    Syntax(heading, build: build(level, ))
+func Headings(
+  build: (Int, inout StyleRoles) -> Void
+) -> [SyntaxRoleDef] {
+  
+  Markdown.Syntax.allHeadings.compactMap { syntax in
+    guard let level = syntax.headingLevel else { return nil }
+    
+    var roles = StyleRoles()
+    build(level, &roles)
+    
+    return SyntaxRoleDef(syntax, roles: roles)
   }
 }
+
+
+//func Headings(build: (Int, inout StyleRoles) -> Void) -> [SyntaxRoleDef] {
+//  let defs: [SyntaxRoleDef]
+//  for heading in Markdown.Syntax.allHeadings {
+//    guard let level = heading.headingLevel else { continue }
+//    let newDef = SyntaxRoleDef(heading, roles: <#T##StyleRoles#>)
+//    defs.append(<#T##newElement: SyntaxRoleDef##SyntaxRoleDef#>)
+////    Syntax(heading, build: build(level, ))
+//  }
+//}

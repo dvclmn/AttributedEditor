@@ -75,6 +75,34 @@ struct RegexTests {
     #expect(runs.contains(.heading(level: level)))
     #expect(runs.content(for: .syntax(.prefix), in: text) == levelString)
   }
+  
+  @Test(.tags(.heading))
+  func headingOneDoesNotMatchInHeadingTwo() async throws {
+    let text = "## Heading 2, not Heading 1"
+    highlighter.supported = [.heading(level: 1), .heading(level: 2)]
+    let runs = try highlighter.buildStyles(in: text)
+    
+    #expect(runs.count == 2)
+    #expect(runs.contains(.heading(level: 2)))
+    #expect(!runs.contains(.heading(level: 1)))
+  }
+  
+//  @Test(.tags(.heading))
+//  func headingTwoMatches() async throws {
+//    let text = """
+//    # Heading One
+//    ## Example Head Two
+//    """
+//    highlighter.supported = [
+//      .heading(level: 1),
+//      .heading(level: 2),
+//    ]
+//    let runs = try highlighter.buildStyles(in: text)
+//    
+//    #expect(runs.count == 2)
+//    #expect(runs.contains(.heading(level: 2)))
+//    #expect(!runs.contains(.heading(level: 1)))
+//  }
 
   //  @Test
   //  func headingOneDoesNotMatchWithoutSpaceAfterHash() async throws {

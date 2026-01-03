@@ -5,6 +5,8 @@
 //  Created by Dave Coleman on 20/11/2025.
 //
 
+import Foundation
+
 extension MarkdownTheme {
   public static let `default`: Self = .standard
 
@@ -53,10 +55,30 @@ extension MarkdownTheme {
         //        roles.set(.syntax, style: StyleToken(colour: .red, font: .monoSpace))
       }
 
-      Syntax(Markdown.Syntax.allHeadings) { roles in
+      Headings { _, roles in
         roles.set(.content, style: StyleToken(colour: .primary, font: .bold))
-//        roles.set(.syntax, style: StyleToken(colour: .gray))
       }
+
+      //      Headings { level, roles in
+      //
+      //        switch level {
+      //          case 1:
+      //            roles.set(.content, style: StyleToken(colour: .primary, fontScale: 2.0))
+      //
+      //          case 2:
+      //            roles.set(.content, style: StyleToken(colour: .pink, fontScale: 1.5))
+      //
+      //          default: roles.set(.content, style: StyleToken(colour: .green, fontScale: 1.5))
+      //        }
+      //
+      //      }
+
+      //      Headings { level, roles in
+      //        let scale = 2.0 - CGFloat(min(level, 6) - 1) * 0.2
+      //        roles.set(.content, style: StyleToken(colour: .primary, fontScale: scale))
+      //        roles.set(.syntax, style: StyleToken(colour: .gray, fontScale: scale))
+      //      }
+
     }
   }
 }
