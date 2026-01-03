@@ -44,6 +44,7 @@ func Syntax(
   }
   return defs
 }
+
 func Syntax(
   _ syntax: Markdown.Syntax...,
   build: (inout StyleRoles) -> Void
@@ -51,6 +52,12 @@ func Syntax(
   Syntax(syntax, build: build)
 }
 
-//func Headings(build: (inout StyleRoles) -> Void) -> [SyntaxRoleDef] {
-//  Syntax(syntax, build: build)
-//}
+func Headings(build: (Int, inout StyleRoles) -> Void) -> [SyntaxRoleDef] {
+  let defs: [SyntaxRoleDef]
+  for heading in Markdown.Syntax.allHeadings {
+    guard let level = heading.headingLevel else { continue }
+    let newDef = SyntaxRoleDef(heading, roles: <#T##StyleRoles#>)
+    defs.append(<#T##newElement: SyntaxRoleDef##SyntaxRoleDef#>)
+//    Syntax(heading, build: build(level, ))
+  }
+}

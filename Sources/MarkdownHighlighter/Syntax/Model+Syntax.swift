@@ -92,6 +92,13 @@ extension Markdown.Syntax {
     }
   }
 
+  public var headingLevel: Int? {
+    switch self {
+      case .heading(let level): level
+      default: nil
+    }
+  }
+
   public var isCode: Bool {
     switch self {
       case .inlineCode, .codeBlock: true

@@ -10,7 +10,7 @@ extension MarkdownTheme {
 
   public static var standard: Self {
     MarkdownTheme {
-      
+
       Syntax(.bold) { roles in
         roles.set(.content, style: StyleToken(colour: .primary, font: .bold))
       }
@@ -24,11 +24,11 @@ extension MarkdownTheme {
       }
 
       Syntax(.link) { roles in
-//        roles.set(.content, style: StyleToken(colour: .grey(0.8)))
+        //        roles.set(.content, style: StyleToken(colour: .grey(0.8)))
         roles.set(.syntax, style: StyleToken(colour: .defaultSyntaxColour))
         roles.set(.metadata, style: StyleToken(colour: .link))
       }
-      
+
       Syntax(.image) { roles in
         //        roles.set(.content, style: StyleToken(colour: .grey(0.8)))
         roles.set(.syntax, style: StyleToken(colour: .defaultSyntaxColour))
@@ -50,15 +50,13 @@ extension MarkdownTheme {
 
       Syntax(.strikethrough) { roles in
         roles.set(.content, style: StyleToken(colour: .gray, decoration: .default))
-//        roles.set(.syntax, style: StyleToken(colour: .red, font: .monoSpace))
+        //        roles.set(.syntax, style: StyleToken(colour: .red, font: .monoSpace))
       }
 
-      Syntax(.heading(level: 1)) { roles in
+      Syntax(Markdown.Syntax.allHeadings) { roles in
         roles.set(.content, style: StyleToken(colour: .primary, font: .bold))
-        roles.set(.syntax, style: StyleToken(colour: .gray))
+//        roles.set(.syntax, style: StyleToken(colour: .gray))
       }
-
-
     }
   }
 }
