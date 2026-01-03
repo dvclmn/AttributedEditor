@@ -37,9 +37,9 @@ extension StyleToken {
   
   var nsColour: NSColor? { foreground?.nsColor }
   
-  func addStrikeStylesIfNeeded(_ attrs: inout NSTextAttributes) {
-    self.decoration?.setTextDecoration(.strikethrough, attrs: &attrs)
-  }
+//  func addStrikeStylesIfNeeded(_ attrs: inout NSTextAttributes) {
+//    self.decoration?.setTextDecoration(.strikethrough, attrs: &attrs)
+//  }
 }
 
 extension StyleToken {

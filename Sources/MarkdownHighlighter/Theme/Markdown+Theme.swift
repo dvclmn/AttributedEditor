@@ -35,12 +35,8 @@ extension MarkdownTheme {
     for syntax: Markdown.Syntax,
     role: StyleRole
   ) -> StyleToken {
-
-    /// Check for specific definition first
-    if let token = styleDefinitions[syntax]?.values[role] {
-      return token
-    }
-    return defaultToken(for: role)
+    /// Check for specific definition first, otherwise use default
+    styleDefinitions[syntax]?.values[role] ?? defaultToken(for: role)
   }
 
   /// Retrieves font/colour data from theme tokens
@@ -54,7 +50,8 @@ extension MarkdownTheme {
     attrs[.fontTraits] = token.fontTraits
 
     /// Add strikethrough styles
-    token.addStrikeStylesIfNeeded(&attrs)
+    attrs.setTextDecoration(for: .strikethrough, token.decoration)
+
 
     return attrs
   }
@@ -63,11 +60,7 @@ extension MarkdownTheme {
     syntax: Markdown.Syntax,
     role: StyleRole,
   ) -> NSTextAttributes {
-    let token = styleToken(
-      for: syntax,
-      role: role,
-    )
-    return textAttributes(for: token)
+    textAttributes(for: styleToken(for: syntax, role: role))
   }
 
 }
