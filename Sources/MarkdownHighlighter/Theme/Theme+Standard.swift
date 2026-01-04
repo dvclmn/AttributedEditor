@@ -55,29 +55,51 @@ extension MarkdownTheme {
         //        roles.set(.syntax, style: StyleToken(colour: .red, font: .monoSpace))
       }
 
-      Headings { _, roles in
-        roles.set(.content, style: StyleToken(colour: .primary, font: .bold))
+      //      Headings { _, roles in
+      //        roles.set(.content, style: StyleToken(colour: .primary, font: .bold))
+      //      }
+
+      //            Headings { level, roles in
+      //
+      //              switch level {
+      //                case 1:
+      //                  roles.set(.content, style: StyleToken(colour: .primary, fontScale: 2.0))
+      //
+      //                case 2:
+      //                  roles.set(.content, style: StyleToken(colour: .pink, fontScale: 1.5))
+      //
+      //                default: roles.set(.content, style: StyleToken(colour: .green, fontScale: 1.5))
+      //              }
+      //
+      //            }
+
+      Headings {
+        level,
+        roles in
+        let maxScale = 1.4
+        let minScale = 1.0
+        let levelOffset = min(level, 6) - 1
+        
+        let step = (maxScale - minScale) / 5  // 5 steps between level 1 and 6
+        
+        let scale = maxScale - CGFloat(levelOffset) * step
+        roles.set(
+          .content,
+          style: StyleToken(
+            colour: .primary,
+            font: [.bold],
+            fontScale: scale
+          )
+        )
+        roles.set(
+          .syntax,
+          style: StyleToken(
+            colour: .gray,
+            font: [.monoSpace],
+            fontScale: scale
+          )
+        )
       }
-
-      //      Headings { level, roles in
-      //
-      //        switch level {
-      //          case 1:
-      //            roles.set(.content, style: StyleToken(colour: .primary, fontScale: 2.0))
-      //
-      //          case 2:
-      //            roles.set(.content, style: StyleToken(colour: .pink, fontScale: 1.5))
-      //
-      //          default: roles.set(.content, style: StyleToken(colour: .green, fontScale: 1.5))
-      //        }
-      //
-      //      }
-
-      //      Headings { level, roles in
-      //        let scale = 2.0 - CGFloat(min(level, 6) - 1) * 0.2
-      //        roles.set(.content, style: StyleToken(colour: .primary, fontScale: scale))
-      //        roles.set(.syntax, style: StyleToken(colour: .gray, fontScale: scale))
-      //      }
 
     }
   }
