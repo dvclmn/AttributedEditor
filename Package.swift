@@ -33,7 +33,7 @@ let package = Package(
       dependencies: [
         .local(.editorCore),
         .local(.markdown),
-        .external(.coreTools),
+        .external(.basePrimitives),
       ]
     ),
 
@@ -41,7 +41,7 @@ let package = Package(
       name: "EditorCore",
       dependencies: [
         .local(.markdown),
-        .external(.coreTools),
+        .external(.basePrimitives),
         .external(.nsui),
         .external(.glyph),
       ]
@@ -50,8 +50,7 @@ let package = Package(
     .target(
       name: "MarkdownHighlighter",
       dependencies: [
-
-
+        .external(.basePrimitives)
       ]
     ),
 
@@ -91,8 +90,8 @@ enum PackageModule {
   }
 }
 enum ExternalDependency {
-//  case colourKit
-//  case coreTools
+  //  case colourKit
+  //  case coreTools
   case basePrimitives
   case nsui
   case glyph
@@ -107,7 +106,7 @@ enum ExternalDependency {
   }
   var package: String {
     switch self {
-      case .colourKit, .coreTools: "BaseHelpers"
+      case .basePrimitives: "BaseHelpers"
       case .nsui: "NSUI"
       case .glyph: "Glyph"
 

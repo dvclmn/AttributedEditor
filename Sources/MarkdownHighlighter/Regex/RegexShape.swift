@@ -6,7 +6,7 @@
 //
 
 import AppKit
-import CoreTools
+import BasePrimitives
 
 @CaseDetection
 public enum RegexShape: String, Equatable, Hashable, Sendable {

@@ -5,7 +5,7 @@
 //  Created by Dave Coleman on 1/1/2026.
 //
 
-import CoreTools
+import BasePrimitives
 import Testing
 
 @testable import MarkdownHighlighter

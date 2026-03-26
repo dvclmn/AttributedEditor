@@ -5,7 +5,7 @@
 //  Created by Dave Coleman on 20/8/2024.
 //
 
-import CoreTools
+import BasePrimitives
 import RegexBuilder
 import SwiftUI
 import Testing

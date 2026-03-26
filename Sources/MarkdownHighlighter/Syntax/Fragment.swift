@@ -5,7 +5,7 @@
 //  Created by Dave Coleman on 22/12/2025.
 //
 
-import CoreTools
+import BasePrimitives
 import Foundation
 
 /// The available possible parts, found within Regex Shapes

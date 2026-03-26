@@ -7,7 +7,7 @@
 
 import AppKit
 import ColourKit
-import CoreTools
+import BasePrimitives
 
 public struct StyleToken: Sendable, Hashable {
 

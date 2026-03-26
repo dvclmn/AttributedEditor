@@ -6,7 +6,7 @@
 //
 
 import AppKit
-import CoreTools
+import BasePrimitives
 
 package final class MarkdownHighlighter {
   public var supported: Supported = .default

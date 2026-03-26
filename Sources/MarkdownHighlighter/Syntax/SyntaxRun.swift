@@ -6,7 +6,7 @@
 //
 
 import AppKit
-import CoreTools
+import BasePrimitives
 
 package typealias MarkdownRuns = [SyntaxRun]
 

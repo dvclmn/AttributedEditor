@@ -5,7 +5,7 @@
 //  Created by Dave Coleman on 17/11/2025.
 //
 
-import CoreTools
+import BasePrimitives
 import EditorCore
 import MarkdownHighlighter
 import SwiftUI
