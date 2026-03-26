@@ -9,7 +9,6 @@ import CoreTools
 import SwiftUI
 import MarkdownHighlighter
 
-
 extension AttributedEditorView {
 
   var themeResolver: ThemeResolver {

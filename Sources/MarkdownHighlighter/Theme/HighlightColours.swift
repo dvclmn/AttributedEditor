@@ -6,7 +6,7 @@
 //
 
 import AppKit
-import ColourKit
+import BasePrimitives
 
 extension MarkdownTheme {
   public enum HighlightColours: String, Sendable {

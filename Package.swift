@@ -21,12 +21,10 @@ let package = Package(
   dependencies: [
     .package(url: "https://github.com/dvclmn/BaseHelpers", branch: "main"),
     .package(url: "https://github.com/mattmassicotte/nsui", from: "1.3.0"),
-    //    .package(url: "https://github.com/pointfreeco/swift-sharing", from: "2.7.4"),
-    //    .package(url: "https://github.com/ChimeHQ/Rearrange", from: "2.0.0"),
     .package(url: "https://github.com/ChimeHQ/Glyph", branch: "main"),
+    //    .package(url: "https://github.com/ChimeHQ/Rearrange", from: "2.0.0"),
     //    .package(url: "https://github.com/ChimeHQ/Lowlight", branch: "main"),
     //    .package(url: "https://github.com/ChimeHQ/ThemePark", branch: "main"),
-//    .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.0.0"),
 
   ],
   targets: [
@@ -43,7 +41,6 @@ let package = Package(
       name: "EditorCore",
       dependencies: [
         .local(.markdown),
-        .external(.colourKit),
         .external(.coreTools),
         .external(.nsui),
         .external(.glyph),
@@ -53,8 +50,7 @@ let package = Package(
     .target(
       name: "MarkdownHighlighter",
       dependencies: [
-        .external(.colourKit),
-        .external(.coreTools),
+
 
       ]
     ),
@@ -95,16 +91,16 @@ enum PackageModule {
   }
 }
 enum ExternalDependency {
-  case colourKit
-  case coreTools
+//  case colourKit
+//  case coreTools
+  case basePrimitives
   case nsui
   case glyph
 
   /// If different to product name
   var product: String? {
     switch self {
-      case .colourKit: "ColourKit"
-      case .coreTools: "CoreTools"
+      case .basePrimitives: "BasePrimitives"
       case .nsui: nil
       case .glyph: nil
     }
