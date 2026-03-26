@@ -6,6 +6,7 @@
 //
 
 import BasePrimitives
+import EnumMacros
 import SwiftUI
 
 public enum Markdown {}

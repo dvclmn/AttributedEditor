@@ -6,6 +6,7 @@
 //
 
 import BasePrimitives
+import EnumMacros
 import Foundation
 
 /// The available possible parts, found within Regex Shapes
@@ -16,7 +17,7 @@ public enum Fragment: Sendable, CaseIterable, Hashable {
   case syntax(SyntaxKind = .syntaxLeadingPrimary)
   case metadata(Metadata = .general)
 }
-extension Fragment.Meta: Sendable, Hashable, CaseIterable {}
+extension Fragment.Meta: Sendable {}
 extension Fragment.Meta: CustomStringConvertible {
   public var description: String { self.name }
 }

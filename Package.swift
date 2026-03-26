@@ -50,7 +50,8 @@ let package = Package(
     .target(
       name: "MarkdownHighlighter",
       dependencies: [
-        .external(.basePrimitives)
+        .external(.basePrimitives),
+        .external(.baseMacros),
       ]
     ),
 
@@ -93,6 +94,7 @@ enum ExternalDependency {
   //  case colourKit
   //  case coreTools
   case basePrimitives
+  case baseMacros
   case nsui
   case glyph
 
@@ -100,13 +102,14 @@ enum ExternalDependency {
   var product: String? {
     switch self {
       case .basePrimitives: "BasePrimitives"
+      case .baseMacros: "BaseMacros"
       case .nsui: nil
       case .glyph: nil
     }
   }
   var package: String {
     switch self {
-      case .basePrimitives: "BaseHelpers"
+      case .basePrimitives, .baseMacros: "BaseHelpers"
       case .nsui: "NSUI"
       case .glyph: "Glyph"
 

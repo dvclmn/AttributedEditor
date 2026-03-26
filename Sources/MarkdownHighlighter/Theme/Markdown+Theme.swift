@@ -6,7 +6,6 @@
 //
 
 import AppKit
-import ColourKit
 import BasePrimitives
 
 typealias StyleTokens = [Markdown.Syntax: StyleRoles]

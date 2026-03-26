@@ -27,7 +27,7 @@ extension MarkdownTheme {
 
       Syntax(.link) { roles in
         //        roles.set(.content, style: StyleToken(colour: .grey(0.8)))
-        roles.set(.syntax, style: StyleToken(colour: .defaultSyntaxColour))
+        roles.set(.syntax, style: StyleToken(colour: .orange))
         roles.set(.metadata, style: StyleToken(colour: .link))
       }
 
