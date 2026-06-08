@@ -6,7 +6,7 @@
 //
 
 import BasePrimitives
-import EnumMacros
+//import EnumMacros
 import SwiftUI
 
 public enum Markdown {}
@@ -14,7 +14,7 @@ public enum Markdown {}
 /// For RegexShape, go to ``Markdown/Syntax/regexShape``
 extension Markdown {
 
-  @CaseDetection
+//  @CaseDetection
   public enum Syntax: CaseIterable, Identifiable, Equatable, Hashable, Sendable {
 
     public static var allCases: [Markdown.Syntax] {

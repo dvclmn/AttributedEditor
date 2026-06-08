@@ -15,11 +15,11 @@ let package = Package(
         "AttributedEditor",
         "EditorCore",
         "MarkdownHighlighter",
-      ]
+      ],
     )
   ],
   dependencies: [
-    .package(url: "https://github.com/dvclmn/BaseHelpers", branch: "main"),
+    .package(url: "https://github.com/dvclmn/ToolKit", .upToNextMinor(from: "0.2.0")),
     .package(url: "https://github.com/mattmassicotte/nsui", from: "1.3.0"),
     .package(url: "https://github.com/ChimeHQ/Glyph", branch: "main"),
     //    .package(url: "https://github.com/ChimeHQ/Rearrange", from: "2.0.0"),
@@ -33,26 +33,26 @@ let package = Package(
       dependencies: [
         .local(.editorCore),
         .local(.markdown),
-        .external(.basePrimitives),
-      ]
+        .extDependency(.basePrimitives),
+      ],
     ),
 
     .target(
       name: "EditorCore",
       dependencies: [
         .local(.markdown),
-        .external(.basePrimitives),
-        .external(.nsui),
-        .external(.glyph),
-      ]
+        .extDependency(.basePrimitives),
+        .extDependency(.nsui),
+        .extDependency(.glyph),
+      ],
     ),
 
     .target(
       name: "MarkdownHighlighter",
       dependencies: [
-        .external(.basePrimitives),
-        .external(.baseMacros),
-      ]
+        .extDependency(.basePrimitives),
+        .extDependency(.baseMacros),
+      ],
     ),
 
     // MARK: - Tests
@@ -63,7 +63,7 @@ let package = Package(
         .local(.markdown),
       ],
     ),
-  ]
+  ],
 )
 
 extension Target.Dependency {
@@ -71,8 +71,12 @@ extension Target.Dependency {
   static func local(_ baseModule: PackageModule) -> Self {
     .target(name: baseModule.name)
   }
-  static func external(_ package: ExternalDependency) -> Self {
-    package.dependency
+
+  static func extDependency(_ dependency: ExternalDependency) -> Self {
+    .product(
+      name: dependency.reference.0,
+      package: dependency.reference.1 ?? dependency.reference.0,
+    )
   }
 }
 
@@ -91,31 +95,35 @@ enum PackageModule {
   }
 }
 enum ExternalDependency {
-  //  case colourKit
-  //  case coreTools
-  case basePrimitives
-  case baseMacros
+  case coreTools
+  //  case baseMacros
   case nsui
   case glyph
+  
+  var reference: (String, String?) {
+    switch self {
+      case .coreTools: ("CoreTools", "ToolKit")
+      case .nsui: ("NSUI", nil)
+      case .glyph: ("Glyph", nil)
+    }
+  }
 
   /// If different to product name
-  var product: String? {
-    switch self {
-      case .basePrimitives: "BasePrimitives"
-      case .baseMacros: "BaseMacros"
-      case .nsui: nil
-      case .glyph: nil
-    }
-  }
-  var package: String {
-    switch self {
-      case .basePrimitives, .baseMacros: "BaseHelpers"
-      case .nsui: "NSUI"
-      case .glyph: "Glyph"
-
-    }
-  }
-  var dependency: Target.Dependency {
-    .product(name: product ?? package, package: package)
-  }
+//  var product: String? {
+//    switch self {
+//      case .coreTools: "CoreTools"
+//      case .baseMacros: "BaseMacros"
+//      case .nsui: nil
+//      case .glyph: nil
+//    }
+//  }
+//  var package: String {
+//    switch self {
+//      case .coreTools: "CoreTools"
+////      case .basePrimitives, .baseMacros: "BaseHelpers"
+//      case .nsui: "NSUI"
+//      case .glyph: "Glyph"
+//
+//    }
+//  }
 }
