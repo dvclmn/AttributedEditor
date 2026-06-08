@@ -31,17 +31,17 @@ let package = Package(
     .target(
       name: "AttributedEditor",
       dependencies: [
-        .local(.editorCore),
-        .local(.markdown),
-        .extDependency(.basePrimitives),
+        .module(.editorCore),
+        .module(.markdown),
+        .extDependency(.coreTools),
       ],
     ),
 
     .target(
       name: "EditorCore",
       dependencies: [
-        .local(.markdown),
-        .extDependency(.basePrimitives),
+        .module(.markdown),
+        .extDependency(.coreTools),
         .extDependency(.nsui),
         .extDependency(.glyph),
       ],
@@ -50,8 +50,8 @@ let package = Package(
     .target(
       name: "MarkdownHighlighter",
       dependencies: [
-        .extDependency(.basePrimitives),
-        .extDependency(.baseMacros),
+        .extDependency(.coreTools),
+//        .extDependency(.baseMacros),
       ],
     ),
 
@@ -59,8 +59,8 @@ let package = Package(
     .testTarget(
       name: "EditorTests",
       dependencies: [
-        .local(.editorCore),
-        .local(.markdown),
+        .module(.editorCore),
+        .module(.markdown),
       ],
     ),
   ],
@@ -68,8 +68,8 @@ let package = Package(
 
 extension Target.Dependency {
 
-  static func local(_ baseModule: PackageModule) -> Self {
-    .target(name: baseModule.name)
+  static func module(_ name: InternalModule) -> Self {
+    .target(name: name.name)
   }
 
   static func extDependency(_ dependency: ExternalDependency) -> Self {
@@ -80,10 +80,9 @@ extension Target.Dependency {
   }
 }
 
-enum PackageModule {
+enum InternalModule {
   case attributedEditor
   case editorCore
-
   case markdown
 
   var name: String {
@@ -96,10 +95,9 @@ enum PackageModule {
 }
 enum ExternalDependency {
   case coreTools
-  //  case baseMacros
   case nsui
   case glyph
-  
+
   var reference: (String, String?) {
     switch self {
       case .coreTools: ("CoreTools", "ToolKit")
@@ -107,23 +105,4 @@ enum ExternalDependency {
       case .glyph: ("Glyph", nil)
     }
   }
-
-  /// If different to product name
-//  var product: String? {
-//    switch self {
-//      case .coreTools: "CoreTools"
-//      case .baseMacros: "BaseMacros"
-//      case .nsui: nil
-//      case .glyph: nil
-//    }
-//  }
-//  var package: String {
-//    switch self {
-//      case .coreTools: "CoreTools"
-////      case .basePrimitives, .baseMacros: "BaseHelpers"
-//      case .nsui: "NSUI"
-//      case .glyph: "Glyph"
-//
-//    }
-//  }
 }
