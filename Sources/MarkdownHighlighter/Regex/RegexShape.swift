@@ -7,6 +7,7 @@
 
 import AppKit
 import BasePrimitives
+import EnumMacros
 
 @CaseDetection
 public enum RegexShape: String, Equatable, Hashable, Sendable {

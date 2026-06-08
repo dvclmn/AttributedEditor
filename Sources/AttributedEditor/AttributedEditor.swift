@@ -79,7 +79,7 @@ public struct AttributedEditor: View {
 
 #if DEBUG
 #Preview {
-  @Previewable @State var text: String = DummyContent.Strings.paragraphsWithCode[1]
+  @Previewable @State var text: String = SampleContent.Strings.paragraphsWithCode[1]
   AttributedEditor($text)
     .frame(width: 600, height: 690)
 }

@@ -44,7 +44,7 @@ extension SyntaxRun {
         Labeled("Range Text", value: rangeText)
         Divider()
       }
-    }.plainText
+    }.text
   }
 }
 
