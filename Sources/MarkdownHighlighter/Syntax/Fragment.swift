@@ -5,7 +5,7 @@
 //  Created by Dave Coleman on 22/12/2025.
 //
 
-import BasePrimitives
+import CoreTools
 //import EnumMacros
 import Foundation
 
@@ -16,10 +16,6 @@ public enum Fragment: Sendable, CaseIterable, Hashable {
   case content(ContentKind = .general)
   case syntax(SyntaxKind = .syntaxLeadingPrimary)
   case metadata(Metadata = .general)
-}
-extension Fragment.Meta: Sendable {}
-extension Fragment.Meta: CustomStringConvertible {
-  public var description: String { self.name }
 }
 
 extension Fragment {

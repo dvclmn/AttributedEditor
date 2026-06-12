@@ -5,7 +5,7 @@
 //  Created by Dave Coleman on 19/11/2025.
 //
 
-import BasePrimitives
+import CoreTools
 
 public typealias StyleRole = Fragment.Meta
 

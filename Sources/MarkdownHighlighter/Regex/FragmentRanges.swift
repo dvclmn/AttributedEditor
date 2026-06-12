@@ -6,7 +6,8 @@
 //
 
 import AppKit
-import BasePrimitives
+import CoreTools
+@_spi(Internal) import StringTools
 
 extension RegexShape {
 

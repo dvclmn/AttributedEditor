@@ -6,7 +6,8 @@
 //
 
 import AppKit
-import BasePrimitives
+import StringTools
+import CoreTools
 
 class LineNumberRulerView: NSRulerView {
   /// This stores a reference to the text view we're displaying line numbers for

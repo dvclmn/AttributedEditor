@@ -77,10 +77,10 @@ public struct AttributedEditor: View {
   }
 }
 
-#if DEBUG
-#Preview {
-  @Previewable @State var text: String = SampleContent.Strings.paragraphsWithCode[1]
-  AttributedEditor($text)
-    .frame(width: 600, height: 690)
-}
-#endif
+//#if DEBUG
+//#Preview {
+//  @Previewable @State var text: String = SampleContent.Strings.paragraphsWithCode[1]
+//  AttributedEditor($text)
+//    .frame(width: 600, height: 690)
+//}
+//#endif

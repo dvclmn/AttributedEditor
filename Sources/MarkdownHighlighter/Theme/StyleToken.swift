@@ -6,7 +6,10 @@
 //
 
 import AppKit
-import BasePrimitives
+import CoreTools
+import StringTools
+import ColourTools
+import ViewTools
 
 public struct StyleToken: Sendable, Hashable {
 

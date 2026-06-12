@@ -6,7 +6,9 @@
 //
 
 import AppKit
-import BasePrimitives
+import CoreTools
+import StringTools
+import ViewTools
 
 package struct ThemeResolver {
 

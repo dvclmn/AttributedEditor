@@ -10,7 +10,7 @@ import SwiftUI
 
 extension EnvironmentValues {
 //  @Entry public var markdownTheme: Markdown.Theme = .default
-  @Entry public var insets: CGSize = CGSize(10, 20)
+  @Entry public var insets: CGSize = CGSize(width: 10, height: 20)
   @Entry public var overScroll: Int = 20
   
   /// I think this may be a native value, not sure

@@ -5,7 +5,7 @@
 //  Created by Dave Coleman on 10/8/2024.
 //
 
-import BasePrimitives
+import CoreTools
 //import EnumMacros
 import SwiftUI
 
@@ -125,6 +125,25 @@ extension Markdown.Syntax {
   //      default: nil
   //    }
   //  }
+  
+  
+}
+
+extension Markdown.Syntax {
+  var isImage: Bool {
+    guard case .image = self else { return false }
+    return true
+  }
+  
+  var isLink: Bool {
+    guard case .link = self else { return false }
+    return true
+  }
+  
+  var isHeading: Bool {
+    guard case .heading = self else { return false }
+    return true
+  }
 }
 
 extension Markdown.Syntax: CustomStringConvertible {

@@ -7,8 +7,8 @@
 
 import AttributedEditor
 import SwiftUI
-import BasePrimitives
-import ToolKit
+import CoreTools
+
 
 struct ContentView: View {
   @Environment(AppHandler.self) private var store

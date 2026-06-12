@@ -6,7 +6,8 @@
 //
 
 import AppKit
-import BasePrimitives
+import CoreTools
+import StringTools
 import MarkdownHighlighter
 
 extension AttributedEditorView.Coordinator {
@@ -24,7 +25,7 @@ extension AttributedEditorView.Coordinator {
     let affectedRange = textView.documentNSRange
 
     Task {
-      await self.debouncer.execute { @MainActor in
+      self.debouncer.execute { @MainActor in
         do {
           let runs = try highlighter.buildStyles(in: text)
           self.applyStyles(runs: runs, affectedRange: affectedRange)

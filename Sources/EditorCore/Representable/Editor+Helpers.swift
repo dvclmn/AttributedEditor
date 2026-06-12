@@ -5,9 +5,10 @@
 //  Created by Dave Coleman on 24/12/2025.
 //
 
-import BasePrimitives
+@_spi(Internal) import CoreTools
 import SwiftUI
 import MarkdownHighlighter
+@_spi(Internal) import StringTools
 
 extension AttributedEditorView {
 

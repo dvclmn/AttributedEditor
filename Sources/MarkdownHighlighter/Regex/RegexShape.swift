@@ -6,7 +6,7 @@
 //
 
 import AppKit
-import BasePrimitives
+import CoreTools
 //import EnumMacros
 
 //@CaseDetection

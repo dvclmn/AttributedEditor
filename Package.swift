@@ -51,7 +51,8 @@ let package = Package(
       name: "MarkdownHighlighter",
       dependencies: [
         .extDependency(.coreTools),
-//        .extDependency(.baseMacros),
+        .extDependency(.colourTools),
+        .extDependency(.viewTools),
       ],
     ),
 
@@ -95,12 +96,16 @@ enum InternalModule {
 }
 enum ExternalDependency {
   case coreTools
+  case colourTools
+  case viewTools
   case nsui
   case glyph
 
   var reference: (String, String?) {
     switch self {
       case .coreTools: ("CoreTools", "ToolKit")
+      case .colourTools: ("ColourTools", "ToolKit")
+      case .viewTools: ("ViewTools", "ToolKit")
       case .nsui: ("NSUI", nil)
       case .glyph: ("Glyph", nil)
     }

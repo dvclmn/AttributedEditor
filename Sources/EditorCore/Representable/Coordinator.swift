@@ -5,8 +5,9 @@
 //  Created by Dave Coleman on 14/8/2024.
 //
 
-import BasePrimitives
+import CoreTools
 import SwiftUI
+@_spi(Internal) import StringTools
 
 extension AttributedEditorView {
 

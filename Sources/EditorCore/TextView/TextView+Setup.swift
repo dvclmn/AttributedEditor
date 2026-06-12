@@ -6,7 +6,7 @@
 //
 
 //import SharedHelpers
-import BasePrimitives
+import CoreTools
 import SwiftUI
 
 extension NSTextView {

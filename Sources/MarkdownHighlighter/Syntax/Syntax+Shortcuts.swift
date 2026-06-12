@@ -5,7 +5,7 @@
 //  Created by Dave Coleman on 18/11/2025.
 //
 
-import BasePrimitives
+import CoreTools
 
 //extension Markdown.Syntax {
 //  public var shortcuts: [KBShortcut] {
