@@ -19,7 +19,7 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(url: "https://github.com/dvclmn/ToolKit", .upToNextMinor(from: "0.2.0")),
+    .package(url: "https://github.com/dvclmn/ToolKit", .upToNextMinor(from: "0.3.0")),
     .package(url: "https://github.com/mattmassicotte/nsui", from: "1.3.0"),
     .package(url: "https://github.com/ChimeHQ/Glyph", branch: "main"),
     //    .package(url: "https://github.com/ChimeHQ/Rearrange", from: "2.0.0"),
