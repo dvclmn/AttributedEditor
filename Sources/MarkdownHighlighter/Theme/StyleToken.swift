@@ -13,14 +13,14 @@ import ViewTools
 
 public struct StyleToken: Sendable, Hashable {
 
-  public var foreground: CodableColour?
+  public var foreground: ColourDescriptor?
   public var fontTraits: FontTraits?
 
   public var background: BackgroundStyle?
   public var decoration: TextDecoration?
 
   public init(
-    colour: CodableColour? = nil,
+    colour: ColourDescriptor? = nil,
     font: NSFontDescriptor.SymbolicTraits = [],
     fontScale: CGFloat = 1,
     background: BackgroundStyle? = nil,
@@ -47,7 +47,7 @@ extension StyleToken {
 extension StyleToken {
   public enum BackgroundStyle: Hashable, Sendable {
     case none
-    case roundedRect(CodableColour, cornerRadius: CGFloat)
-    case highlight(CodableColour)
+    case roundedRect(ColourDescriptor, cornerRadius: CGFloat)
+    case highlight(ColourDescriptor)
   }
 }

@@ -43,6 +43,6 @@ extension MarkdownTheme {
 
 }
 
-//extension CodableColour {
-//  static var defaultSyntaxColour: CodableColour { .grey(0.3) }
+//extension ColourDescriptor {
+//  static var defaultSyntaxColour: ColourDescriptor { .grey(0.3) }
 //}

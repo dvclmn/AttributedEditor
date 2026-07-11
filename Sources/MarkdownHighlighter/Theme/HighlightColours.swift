@@ -22,18 +22,19 @@ extension MarkdownTheme {
 extension MarkdownTheme.HighlightColours {
 
   /// Colour for the `==` syntax characters
-  public var syntax: CodableColour {
-    CodableColour.mix(contrastColour, .gray, 0.3, opacity: 0.3)
+  public var syntax: ColourDescriptor {
+    ColourDescriptor.gray
+//    ColourDescriptor.mix(contrastColour, .gray, 0.3, opacity: 0.3)
   }
 
   /// The highlighted text content
-  public var content: CodableColour {
-    CodableColour.system(contrastColour)
+  public var content: ColourDescriptor {
+    ColourDescriptor.system(contrastColour)
   }
 
   /// Text background colour
-  public var colourBG: CodableColour {
-    CodableColour.system(colourMain, opacity: 0.2)
+  public var colourBG: ColourDescriptor {
+    ColourDescriptor.system(colourMain, opacity: 0.2)
   }
 
   public var colourMain: SystemColour {
