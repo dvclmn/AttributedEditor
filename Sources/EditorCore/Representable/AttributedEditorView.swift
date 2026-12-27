@@ -38,7 +38,9 @@ extension AttributedEditorView {
     let scrollView = NSScrollView()
     setUpScrollView(scrollView)
 
-    let textView = NSTextView()
+    let textView = NSTextView(usingTextLayoutManager: true)
+    textView.frame = scrollView.contentView.bounds
+    textView.autoresizingMask = [.width]
     textView.textContentStorage?.delegate = context.coordinator
     textView.delegate = context.coordinator
     context.coordinator.textView = textView
@@ -61,19 +63,32 @@ extension AttributedEditorView {
   public func updateNSView(_ scrollView: NSScrollView, context: Context) {
     guard let textView = scrollView.documentView as? NSTextView else { return }
 
-    if textView.string != text {
-      //      textView.needsLayout = true
-      let selectedRange = textView.selectedRange()
-      textView.string = text
-      textView.setSelectedRange(selectedRange)
-      context.coordinator.updateTextView()
-    }
+    let coordinator = context.coordinator
+    let fontChanged = coordinator.parent.swiftUIFont != swiftUIFont
+    coordinator.parent = self
 
+    let sourceChanged = textView.string != text
+    if sourceChanged {
+      // Undo or external replacement can shorten the note past the old selection.
+      let selection = textView.selectedRange()
+      textView.string = text
+      let length = text.utf16.count
+      let start = min(selection.location, length)
+      textView.setSelectedRange(
+        NSRange(location: start, length: min(selection.length, length - start))
+      )
+    }
+    if fontChanged {
+      textView.typingAttributes = defaultAttributes
+    }
+    if sourceChanged || fontChanged {
+      coordinator.updateTextView()
+    }
   }
 
-    public func makeCoordinator() -> Coordinator {
-      Coordinator(self)
-    }
+  public func makeCoordinator() -> Coordinator {
+    Coordinator(self)
+  }
 
   //  private func getFont(with context: Context) -> NSFont {
   //    print("Let's try resolving the SwiftUI font from environment at \(Date.debug)")

@@ -18,26 +18,20 @@ extension AttributedEditorView.Coordinator {
   var hasLineNumbers: Bool { self.parent.editorOptions.contains(.lineNumbers) }
 
   func updateTextView() {
-    guard let textView else { return }
-    let highlighter = self.parent.highlighter
+    debouncer.execute { @MainActor [weak self] in
+      guard let self, let textView = self.textView, !textView.hasMarkedText() else { return }
 
-    let text = textView.string
-    let affectedRange = textView.documentNSRange
+      // Read the current source and its UTF-16 range together after the delay.
+      do {
+        let runs = try self.parent.highlighter.buildStyles(in: textView.string)
+        self.applyStyles(runs: runs, affectedRange: textView.documentNSRange)
 
-    Task {
-      self.debouncer.execute { @MainActor in
-        do {
-          let runs = try highlighter.buildStyles(in: text)
-          self.applyStyles(runs: runs, affectedRange: affectedRange)
-
-          /// Refresh line numbers
-          if self.hasLineNumbers {
-            textView.enclosingScrollView?.verticalRulerView?.needsDisplay = true
-            textView.needsDisplay = true
-          }
-        } catch {
-          print("Error building styles: \(error)")
+        if self.hasLineNumbers {
+          textView.enclosingScrollView?.verticalRulerView?.needsDisplay = true
+          textView.needsDisplay = true
         }
+      } catch {
+        print("Error building styles: \(error)")
       }
     }
   }
@@ -97,7 +91,7 @@ extension AttributedEditorView.Coordinator {
     } else {
       debugText = ("⚠️ No layout manager detected (\(reason))")
     }
-    print(debugText)
+    if !debugText.isEmpty { print(debugText) }
   }
 
   //  public func drawBackground(forGlyphRange glyphsToShow: NSRange, at origin: NSPoint) {
