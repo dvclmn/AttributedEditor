@@ -1705,4 +1705,4 @@ You now have a minimal Safari Web Extension that:
 - Injects CSS to enable/disable Dark Mode on the current page.
 - Optionally persists the Dark Mode state.
 
-This is a great starting point, and you can expand it further by adding more advanced CSS rules, preferences, or even a settings page in the companion app. Let me know if you need further assistance!     
+This is a great starting point, and you can expand it further by adding more advanced CSS rules, preferences, or even a settings page in the companion app. Let me know if you need further assistance!
