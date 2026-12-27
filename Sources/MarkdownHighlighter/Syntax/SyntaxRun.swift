@@ -27,7 +27,7 @@ extension SyntaxRun {
   /// Helpful for Testing, for quickly extracting string for a range
   /// `let content = runs[1].content(in: text)`
   func content(in source: String) -> String {
-    source[range].toString
+    source[range].stringValue
   }
 
   func debugPreview(in text: String) -> String {

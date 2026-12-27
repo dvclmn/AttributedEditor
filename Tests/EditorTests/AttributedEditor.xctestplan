@@ -1,0 +1,32 @@
+{
+  "configurations" : [
+    {
+      "id" : "8C24C57A-7BAA-4E87-9F43-8537239B1408",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "performanceAntipatternCheckerEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "skippedTests" : {
+        "suites" : [
+          {
+            "name" : "RegexOrderTests"
+          }
+        ]
+      },
+      "target" : {
+        "containerPath" : "container:..\/_ Swift Packages\/AttributedEditor",
+        "identifier" : "EditorTests",
+        "name" : "EditorTests"
+      }
+    }
+  ],
+  "version" : 2
+}
