@@ -6,8 +6,24 @@
 //
 
 import AppKit
+import MarkdownHighlighter
 
 extension NSTextView {
+  func applyStyles(
+    _ spans: [StyleSpan],
+    resolver: ThemeResolver,
+    defaults: [NSAttributedString.Key: Any]
+  ) {
+    guard let storage = textContentStorage?.textStorage, let base = defaults[.font] as? NSFont else { return }
+    storage.beginEditing()
+    storage.setAttributes(defaults, range: NSRange(location: 0, length: storage.length))
+    for span in spans {
+      storage.addAttributes(resolver.attributes(for: span, using: base), range: span.range)
+    }
+    storage.endEditing()
+    syncTypingAttributes()
+  }
+
   
 //  public func insertionPointPosition() -> InsertionPointPosition {
 //    return InsertionPointPosition.from(
@@ -33,7 +49,7 @@ extension NSTextView {
 
     /// Validate within valid text bounds and not at start
     /// Check > 0 — need at least one character before cursor to copy attributes from
-    guard location > 0, location <= string.count else { return }
+    guard location > 0, location <= string.utf16.count else { return }
 
     /// Calculate the position to sample attributes from (character before cursor)
     /// Use `max(_, 0)` to be extra safe

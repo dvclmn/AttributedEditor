@@ -1,80 +1,86 @@
-//
-//  MarkdownHighlighter.swift
-//  AttributedEditor
-//
-//  Created by Dave Coleman on 15/11/2025.
-//
+// Created by Dave Coleman on 15/11/2025.
 
-import AppKit
-import CoreTools
+import Foundation
+import MarkdownParsing
 
 package final class MarkdownHighlighter {
-  public var supported: Supported = .default
+  package var supported: Supported = .default
 
-  public init() {}
+  package init() {}
 
-  /// Build attributed ranges for applying to the text in the Editor
   package func buildStyles(in text: String, isDebugging: Bool = false) throws -> MarkdownRuns {
+    let runs = try Self.highlight(MarkdownParser.parse(text), syntax: supported.syntax)
+    if isDebugging { print(runs.debugPreview(in: text)) }
+    return runs
+  }
 
+  @concurrent
+  package static func analyse(_ source: String, syntax: [Markdown.Syntax]) async throws -> [StyleSpan] {
+    let document = try MarkdownParser.parse(source)
+    return try StyleSpan.compose(highlight(document, syntax: syntax))
+  }
+
+  /// The parser always recognises literal regions, even when their colour is disabled.
+  static func highlight(_ document: MarkdownDocument, syntax: [Markdown.Syntax]) throws -> MarkdownRuns {
+    let source = document.source
+    let enabled = Set(syntax)
+    let patterns = syntax.compactMap { kind -> (Markdown.Syntax, Regex<AnyRegexOutput>)? in
+      switch kind {
+        case .heading, .inlineCode, .codeBlock: return nil
+        default: return kind.pattern.map { (kind, $0) }
+      }
+    }
     var runs: MarkdownRuns = []
+    func emit(_ kind: Markdown.Syntax, _ fragment: Fragment, _ range: SourceRange) {
+      guard enabled.contains(kind), range.utf16.length > 0 else { return }
+      runs.append(.init(syntax: kind, fragment: fragment, range: range.utf16))
+    }
 
-    for syntax in supported.syntax {
-
-      if isDebugging {
-        print("🪛 Building styles for \(syntax.name)")
-      }
-
-      let pattern = syntax.pattern
-
-      guard let pattern else {
-        throw SyntaxError.noRegexPattern
-      }
-
-      let matches = text.matches(of: pattern)
-
-      if isDebugging {
-        print("🔎 Found \(matches.count) match(es) in the provided text for \(syntax.name).")
-      }
-      //      print("Provided text:\n\(text)")
-
-      //      for (matchIndex, match) in matches.enumerated() {
-      for match in matches {
-
-        let fragmentRanges = try syntax.regexShape.fragmentRanges(for: syntax, from: match)
-
-        guard let fragmentRanges else { continue }
-//        guard !fragmentRanges.isEmpty else { continue }
-        
-        //        for (fragmentIndex, (fragment, range)) in fragmentRanges.enumerated() {
-        for (fragment, range) in fragmentRanges {
-
-          /// Don't want to even bother creating a Run, if the range is empty
-          guard !range.isEmpty else { continue }
-
-          //          let rangeCount = text.distance(from: range.lowerBound, to: range.upperBound)
-          //          if range.lowerBound
-
-          let newRun = SyntaxRun(
-            syntax: syntax,
-            fragment: fragment,
-            range: range
-          )
-
-          //          print(
-          //            """
-          //            🏃 Created new run. Match \(matchIndex + 1)/\(matches.count), Fragment \(fragmentIndex + 1)/\(fragmentRanges.count).
-          //            \(newRun.debugPreview(in: text))
-          //            """
-          //          )
-
-          if isDebugging {
-            print("🏃 Created new run:\n\(newRun.debugPreview(in: text))")
+    // Existing local rules only see the gaps between literal spans.
+    func inlineRules(_ bounds: Range<Int>) throws {
+      guard !bounds.isEmpty, let indices = Range(NSRange(bounds), in: source) else { return }
+      let text = source[indices]
+      for (kind, pattern) in patterns {
+        for match in text.matches(of: pattern) {
+          // A single delimiter inside a bold pair cannot also open emphasis.
+          if kind == .italic, match.range.lowerBound > text.startIndex,
+            text[text.index(before: match.range.lowerBound)] == text[match.range.lowerBound] {
+            continue
           }
-          runs.append(newRun)
+          guard let fragments = try kind.regexShape.fragmentRanges(for: kind, from: match) else { continue }
+          for (fragment, range) in fragments {
+            emit(kind, fragment, SourceRange(range, in: source))
+          }
         }
       }
     }
 
+    for block in document.blocks {
+      try Task.checkCancellation()
+      switch block {
+        case let .fence(opening, info, body, closing):
+          emit(.codeBlock, .leading, opening)
+          emit(.codeBlock, .metadata(.languageHint), info)
+          emit(.codeBlock, .content(.code), body)
+          if let closing { emit(.codeBlock, .trailing, closing) }
+
+        case let .line(heading, content, code):
+          if let heading {
+            let kind = Markdown.Syntax.heading(level: heading.utf16.length)
+            emit(kind, .prefix, heading)
+            emit(kind, .content, content)
+          }
+          var cursor = content.utf16.location
+          for span in code {
+            try inlineRules(cursor..<span.opening.utf16.location)
+            emit(.inlineCode, .leading, span.opening)
+            emit(.inlineCode, .content, span.body)
+            emit(.inlineCode, .trailing, span.closing)
+            cursor = span.closing.utf16.upperBound
+          }
+          try inlineRules(cursor..<content.utf16.upperBound)
+      }
+    }
     return runs
   }
 }

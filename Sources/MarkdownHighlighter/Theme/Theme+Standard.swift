@@ -38,11 +38,11 @@ extension MarkdownTheme {
       }
 
       Syntax(.codeBlock) { roles in
-        roles.set(.content, style: StyleToken(colour: .secondary, font: .monoSpace))
+        roles.set(.content, style: StyleToken(colour: .brown, font: .monoSpace))
       }
 
       Syntax(.inlineCode) { roles in
-        roles.set(.content, style: StyleToken(colour: .brown, font: .monoSpace, fontScale: 0.94))
+        roles.set(.content, style: StyleToken(colour: .brown, font: .monoSpace))
       }
 
       Syntax(.highlight) { roles in

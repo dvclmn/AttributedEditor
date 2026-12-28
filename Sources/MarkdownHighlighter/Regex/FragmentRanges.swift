@@ -94,8 +94,9 @@ extension RegexShape {
 
         let exclam = values.exclamation
 
-        let isValidImage = syntax.isImage && exclam != nil
-        let isValidLink = syntax.isLink && exclam == nil
+        let hasExclamation = exclam?.isEmpty == false
+        let isValidImage = syntax.isImage && hasExclamation
+        let isValidLink = syntax.isLink && !hasExclamation
 
         guard isValidImage || isValidLink else {
           return nil

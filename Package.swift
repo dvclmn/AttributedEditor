@@ -47,9 +47,12 @@ let package = Package(
       ],
     ),
 
+    .target(name: "MarkdownParsing"),
+
     .target(
       name: "MarkdownHighlighter",
       dependencies: [
+        "MarkdownParsing",
         .extDependency(.coreTools),
         .extDependency(.colourTools),
         .extDependency(.viewTools),
@@ -60,6 +63,7 @@ let package = Package(
     .testTarget(
       name: "EditorTests",
       dependencies: [
+        "MarkdownParsing",
         .module(.editorCore),
         .module(.markdown),
       ],

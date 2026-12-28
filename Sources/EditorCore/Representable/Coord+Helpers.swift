@@ -18,64 +18,30 @@ extension AttributedEditorView.Coordinator {
   var hasLineNumbers: Bool { self.parent.editorOptions.contains(.lineNumbers) }
 
   func updateTextView() {
-    debouncer.execute { @MainActor [weak self] in
-      guard let self, let textView = self.textView, !textView.hasMarkedText() else { return }
-
-      // Read the current source and its UTF-16 range together after the delay.
+    revision += 1
+    highlighting?.cancel()
+    let syntax = parent.highlighter.supported.syntax
+    highlighting = Task { [weak self, revision] in
       do {
-        let runs = try self.parent.highlighter.buildStyles(in: textView.string)
-        self.applyStyles(runs: runs, affectedRange: textView.documentNSRange)
-
+        try await Task.sleep(for: .milliseconds(100))
+        guard let view = self?.textView, !view.hasMarkedText() else { return }
+        let source = view.string
+        let spans = try await MarkdownHighlighter.analyse(source, syntax: syntax)
+        try Task.checkCancellation()
+        guard let self, self.revision == revision, self.textView === view,
+          !view.hasMarkedText(), view.string.utf8.elementsEqual(source.utf8)
+        else { return }
+        view.applyStyles(spans, resolver: self.themeResolver, defaults: self.defaults)
         if self.hasLineNumbers {
-          textView.enclosingScrollView?.verticalRulerView?.needsDisplay = true
-          textView.needsDisplay = true
+          view.enclosingScrollView?.verticalRulerView?.needsDisplay = true
+          view.needsDisplay = true
         }
+      } catch is CancellationError {
+        return
       } catch {
         print("Error building styles: \(error)")
       }
     }
-  }
-
-  @MainActor
-  func applyStyles(
-    runs: [SyntaxRun],
-    affectedRange: NSRange,
-  ) {
-    guard let textView,
-      let tcs = textView.textContentStorage,
-      let ts = tcs.textStorage
-    else { return }
-
-    let text = textView.string
-
-    // MARK: - Begin edit
-    ts.beginEditing()
-    ts.setAttributes(defaults, range: affectedRange)
-
-    /// Apply each highlighted range's attributes
-    for run in runs {
-
-      let range = run.range.toNSRange(in: text)?.intersection(affectedRange)
-      guard let range else { continue }
-
-      let resolved = themeResolver.resolveToken(for: run)
-      var attrs = resolved.attributes
-      resolved.updateFont(using: font, in: &attrs)
-
-      //      let testAttrs: NSTextAttributes = [
-      //        .strikethroughStyle: NSUnderlineStyle(.single).rawValue,
-      //        .strikethroughColor: NSColor.red,
-      //        .underlineStyle: NSUnderlineStyle(.single).rawValue,
-      //      ]
-
-      ts.setAttributes(attrs, range: range)
-    }
-
-    textView.syncTypingAttributes()
-
-    // MARK: - End edit
-    ts.endEditing()
-
   }
 
   func logTextKitMode(reason: String, verboseLog: Bool = false) {

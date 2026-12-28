@@ -29,7 +29,7 @@ extension Markdown.Syntax {
         return Regex(
           #/
           (?<leading>(?:\*{1}|_{1}))
-          (?<content>[^\*_ \n][^\n]*?[^\*_ \n])
+          (?<content>[^*_\s](?:[^*_\n]*?[^*_\s])?)
           (?<trailing>\k<leading>)
           /#
         )
@@ -38,7 +38,7 @@ extension Markdown.Syntax {
         return Regex(
           #/
           (?<leading>(?:\*{2}|_{2}))
-          (?<content>[^\*_ \n][^\n]*?[^\*_ \n])
+          (?<content>[^*_\s](?:[^\n]*?[^*_\s])??)
           (?<trailing>\k<leading>)
           /#
         )

@@ -24,8 +24,8 @@ extension AttributedEditorView {
       self.parent = view
     }
 
-    /// Debouncing mechanism
-    let debouncer = AsyncDebouncer(interval: 0.1)
+    var revision: UInt64 = 0
+    var highlighting: Task<Void, Never>?
   }
 }
 

@@ -21,7 +21,7 @@ extension Supported {
       .bold,
       //  .boldItalic,
       .inlineCode,
-      //  .codeBlock,
+      .codeBlock,
       //        .list,
       //  .quoteBlock,
       //  .callout,

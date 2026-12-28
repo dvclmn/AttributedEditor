@@ -67,7 +67,7 @@ extension AttributedEditorView {
     let fontChanged = coordinator.parent.swiftUIFont != swiftUIFont
     coordinator.parent = self
 
-    let sourceChanged = textView.string != text
+    let sourceChanged = !textView.string.utf8.elementsEqual(text.utf8)
     if sourceChanged {
       // Undo or external replacement can shorten the note past the old selection.
       let selection = textView.selectedRange()
