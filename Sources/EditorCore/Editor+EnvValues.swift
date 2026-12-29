@@ -10,6 +10,10 @@ import SwiftUI
 
 extension EnvironmentValues {
 //  @Entry public var markdownTheme: Markdown.Theme = .default
+  /// Explicit AppKit body font for editing and Markdown styling. When nil,
+  /// the editor uses its usual SwiftUI font resolution and fallback.
+  @Entry public var editorBaseFont: NSFont? = nil
+
   @Entry public var insets: CGSize = CGSize(width: 10, height: 20)
   @Entry public var overScroll: Int = 20
   

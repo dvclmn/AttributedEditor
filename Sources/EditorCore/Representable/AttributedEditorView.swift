@@ -11,6 +11,7 @@ import MarkdownHighlighter
 import SwiftUI
 
 public struct AttributedEditorView: NSViewRepresentable {
+  @Environment(\.editorBaseFont) var editorBaseFont
   @Environment(\.font) var swiftUIFont
   @Environment(\.fontResolutionContext) var fontResolutionContext
   @Environment(\.editorOptions) var editorOptions
@@ -64,7 +65,8 @@ extension AttributedEditorView {
     guard let textView = scrollView.documentView as? NSTextView else { return }
 
     let coordinator = context.coordinator
-    let fontChanged = coordinator.parent.swiftUIFont != swiftUIFont
+    let fontChanged = coordinator.appliedFont != font
+    coordinator.appliedFont = font
     coordinator.parent = self
 
     let sourceChanged = !textView.string.utf8.elementsEqual(text.utf8)
@@ -79,6 +81,7 @@ extension AttributedEditorView {
       )
     }
     if fontChanged {
+      textView.font = font
       textView.typingAttributes = defaultAttributes
     }
     if sourceChanged || fontChanged {

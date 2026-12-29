@@ -18,6 +18,7 @@ extension AttributedEditorView {
     @MainActor NSTextContentStorageDelegate
   {
     var parent: AttributedEditorView
+    var appliedFont: NSFont?
     weak var textView: NSTextView?
 
     public init(_ view: AttributedEditorView) {

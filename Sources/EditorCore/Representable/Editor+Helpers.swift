@@ -24,6 +24,7 @@ extension AttributedEditorView {
     let env = context.environment
     textView.isEditable = env.isEditable
     textView.setInsets(env.insets)
+    context.coordinator.appliedFont = font
     textView.font = font
     textView.typingAttributes = defaultAttributes
     textView.defaultParagraphStyle = defaultParagraphStyle
@@ -95,6 +96,7 @@ extension AttributedEditorView {
     }
   }
   var font: NSFont {
+    if let editorBaseFont { return editorBaseFont }
     guard #available(macOS 26, iOS 26, *), let swiftUIFont else {
       return NSFont.systemFont(ofSize: 14)
     }
