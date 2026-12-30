@@ -81,11 +81,11 @@ extension AttributedEditorView {
       )
     }
     if fontChanged {
-      textView.font = font
+      // Setting NSTextView.font here would flatten headings until highlighting finishes.
       textView.typingAttributes = defaultAttributes
     }
     if sourceChanged || fontChanged {
-      coordinator.updateTextView()
+      coordinator.updateTextView(fontChanged: fontChanged)
     }
   }
 

@@ -6,6 +6,7 @@
 //
 
 import CoreTools
+import MarkdownHighlighter
 import SwiftUI
 @_spi(Internal) import StringTools
 
@@ -25,6 +26,7 @@ extension AttributedEditorView {
       self.parent = view
     }
 
+    var analysis: (source: String, spans: [StyleSpan])?
     var revision: UInt64 = 0
     var highlighting: Task<Void, Never>?
   }

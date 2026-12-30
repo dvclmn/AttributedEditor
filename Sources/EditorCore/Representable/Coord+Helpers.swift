@@ -17,13 +17,32 @@ extension AttributedEditorView.Coordinator {
   var font: NSFont { self.parent.font }
   var hasLineNumbers: Bool { self.parent.editorOptions.contains(.lineNumbers) }
 
-  func updateTextView() {
+  private func apply(_ spans: [StyleSpan], to view: NSTextView) {
+    view.applyStyles(spans, resolver: themeResolver, defaults: defaults)
+    if hasLineNumbers {
+      view.enclosingScrollView?.verticalRulerView?.needsDisplay = true
+      view.needsDisplay = true
+    }
+  }
+
+  func updateTextView(fontChanged: Bool = false) {
     revision += 1
     highlighting?.cancel()
+    // Spans describe the source, independently of the face and point size.
+    if fontChanged, let view = textView, !view.hasMarkedText(),
+      let analysis, view.string.utf8.elementsEqual(analysis.source.utf8)
+    {
+      apply(analysis.spans, to: view)
+      return
+    }
+    analysis = nil
     let syntax = parent.highlighter.supported.syntax
     highlighting = Task { [weak self, revision] in
       do {
-        try await Task.sleep(for: .milliseconds(100))
+        if !fontChanged {
+          try await Task.sleep(for: .milliseconds(100))
+        }
+        try Task.checkCancellation()
         guard let view = self?.textView, !view.hasMarkedText() else { return }
         let source = view.string
         let spans = try await MarkdownHighlighter.analyse(source, syntax: syntax)
@@ -31,11 +50,8 @@ extension AttributedEditorView.Coordinator {
         guard let self, self.revision == revision, self.textView === view,
           !view.hasMarkedText(), view.string.utf8.elementsEqual(source.utf8)
         else { return }
-        view.applyStyles(spans, resolver: self.themeResolver, defaults: self.defaults)
-        if self.hasLineNumbers {
-          view.enclosingScrollView?.verticalRulerView?.needsDisplay = true
-          view.needsDisplay = true
-        }
+        self.analysis = (source, spans)
+        self.apply(spans, to: view)
       } catch is CancellationError {
         return
       } catch {
