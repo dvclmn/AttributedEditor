@@ -23,7 +23,6 @@ extension AttributedEditorView {
   ) {
     let env = context.environment
     textView.isEditable = env.isEditable
-    textView.setInsets(env.insets)
     context.coordinator.appliedFont = font
     textView.font = font
     textView.typingAttributes = defaultAttributes

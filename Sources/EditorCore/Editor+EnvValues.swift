@@ -17,6 +17,10 @@ extension EnvironmentValues {
   /// Opt into table navigation and formatting on Tab.
   @Entry public var editorTableEditing: Bool = false
 
+  /// Maximum width of the text in points, excluding insets.
+  /// A nil value lets the text fill the available width.
+  @Entry public var editorMaxTextWidth: CGFloat? = nil
+
   @Entry public var insets: CGSize = CGSize(width: 10, height: 20)
   @Entry public var overScroll: Int = 20
   
