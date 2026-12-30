@@ -22,6 +22,7 @@ extension Markdown {
         .boldItalic,
         .inlineCode,
         .codeBlock,
+        .table,
         .list,
         .quoteBlock(level: 1),
         .quoteBlock(level: 2),
@@ -42,6 +43,7 @@ extension Markdown {
     case boldItalic
     case inlineCode
     case codeBlock
+    case table
     case list
     case quoteBlock(level: Int)
     case callout
@@ -82,6 +84,7 @@ extension Markdown.Syntax {
       case .list: "List"
       case .horizontalRule: "Horizontal rule"
       case .codeBlock: "Code block"
+      case .table: "Table"
       case .callout: "Callout"
 
       case .quoteBlock(let level): "Quote block \(level)"

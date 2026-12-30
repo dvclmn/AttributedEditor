@@ -21,11 +21,23 @@ Type the second closing backtick in the heading below. AE can now recognise a wh
 
 For a fenced block, the parser remembers the marker character, length and start of the body. A shorter marker cannot close it. An unfinished fence owns the remaining source. Its body never enters the inline rules, even if a theme omits fence styling. The highlighter assigns syntax to the markers, metadata to the info string and content to the body. The theme supplies the colours. TextKit needs no fence-specific branch.
 
-A table would need a different decision at the parser boundary. Recognise a header and separator together, retain cell and pipe ranges, and specify which cell contents permit inline parsing. Test escaped pipes and examples inside fences before exposing table ranges to SumBuddy. Keep annotation interpretation and arithmetic in the app.
+## Typography
+
+Set `\.editorBaseFont` for prose and `\.editorMonospacedFont` for code and tables. A nil or proportional second choice falls back to the fixed-pitch writing font or the system monospaced font. The writing size and enclosing heading scale still apply. The table layer fixes the same face and size across each row, including pipes and padding. Inline colours survive, even when a nested style would normally change the width.
+
+## Editing a table
+
+A matching header and separator identify a table outside fenced blocks. `MarkdownTable.tables(in:)` exposes read-only rows, cells, alignments and UTF-16 ranges for that exact string. Unescaped pipes separate cells except inside matched same-line code spans. A cell retains its original content separately from the padding. SumBuddy uses those same cells to interpret its annotation and price values.
+
+Opt in with `.environment(\.editorTableEditing, true)`. Click to edit text normally. Escape selects the cell contents for navigation. Arrows move between cells, Return places the caret at the end of the selected content, and typing replaces it through native text input. A second Escape leaves navigation at the end of the table.
+
+Tab and Shift–Tab traverse cells in reading order, skipping the separator. Tab after editing aligns complete rows. Tab from the last cell appends a row. Bind `Editor.alignTable()` to a menu command for explicit formatting. The formatter proposes row replacements with outer pipes, space padding and alignment colons. The coordinator applies them as one replacement and maps the logical cell back into the new text. Opening a document and changing fonts leave its characters untouched.
+
+Formatting skips uneven rows and limits expansion of very large tables. Grapheme counts approximate widths for ordinary monospaced text. Tabs inside content, emoji, wide glyphs and wrapped lines can still disrupt alignment.
 
 ## Scope and next steps
 
-The current subset handles top-level fences, ATX heading prefixes and same-line code spans. The standard configuration styles H1 through H3. Emphasis and images remain local rules. Nested containers, multiline code spans, full escape and emphasis rules, and tables are outside this first pass. The legacy public regex patterns alone do not describe the parser.
+The current subset handles top-level fences, ATX heading prefixes and same-line code spans. The standard configuration styles H1 through H3. Emphasis and images remain local rules. Nested containers, multiline code spans, and full escape and emphasis rules are outside this first pass. The legacy public regex patterns alone do not describe the parser.
 
 - Extend the fixtures with edit sequences, marked text and stale results. Use the full pass as a reference for incremental work.
 - Measure parsing, conversion, composition and TextKit time separately. Cache semantic results for appearance changes and restrict attribute writes to changed regions, including formerly styled text.

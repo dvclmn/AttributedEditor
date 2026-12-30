@@ -18,6 +18,7 @@ extension Supported {
       .bold,
       .inlineCode,
       .codeBlock,
+      .table,
       .image,
     ]
 

@@ -16,6 +16,7 @@ extension Markdown.Syntax {
   public var pattern: Regex<AnyRegexOutput>? {
 
     switch self {
+      case .table: return nil  // Structural block, recognised by MarkdownParser.
 
       // MARK: - Single
 

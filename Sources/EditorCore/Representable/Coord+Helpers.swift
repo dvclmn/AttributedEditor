@@ -45,11 +45,12 @@ extension AttributedEditorView.Coordinator {
         try Task.checkCancellation()
         guard let view = self?.textView, !view.hasMarkedText() else { return }
         let source = view.string
-        let spans = try await MarkdownHighlighter.analyse(source, syntax: syntax)
+        let (spans, tables) = try await MarkdownHighlighter.analysis(source, syntax: syntax)
         try Task.checkCancellation()
         guard let self, self.revision == revision, self.textView === view,
           !view.hasMarkedText(), view.string.utf8.elementsEqual(source.utf8)
         else { return }
+        self.tableSnapshot = tables
         self.analysis = (source, spans)
         self.apply(spans, to: view)
       } catch is CancellationError {

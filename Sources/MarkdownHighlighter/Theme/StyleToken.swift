@@ -11,9 +11,15 @@ import StringTools
 import ColourTools
 import ViewTools
 
+public enum Typeface: Hashable, Sendable {
+  case inherited
+  case monospaced
+}
+
 public struct StyleToken: Sendable, Hashable {
 
   public var foreground: ColourDescriptor?
+  public var typeface: Typeface
   public var fontTraits: FontTraits?
 
   public var background: BackgroundStyle?
@@ -21,12 +27,14 @@ public struct StyleToken: Sendable, Hashable {
 
   public init(
     colour: ColourDescriptor? = nil,
+    typeface: Typeface = .inherited,
     font: NSFontDescriptor.SymbolicTraits = [],
     fontScale: CGFloat = 1,
     background: BackgroundStyle? = nil,
     decoration: TextDecoration? = nil
   ) {
     self.foreground = colour
+    self.typeface = font.contains(.monoSpace) ? .monospaced : typeface
     self.fontTraits = FontTraits(font, sizeScale: fontScale)
     self.background = background
     self.decoration = decoration

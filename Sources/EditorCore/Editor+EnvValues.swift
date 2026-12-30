@@ -12,6 +12,11 @@ extension EnvironmentValues {
   /// the editor uses its usual SwiftUI font resolution and fallback.
   @Entry public var editorBaseFont: NSFont? = nil
 
+  /// Preferred fixed-pitch face for code and tables. Size follows the text.
+  @Entry public var editorMonospacedFont: NSFont? = nil
+  /// Opt into table navigation and formatting on Tab.
+  @Entry public var editorTableEditing: Bool = false
+
   @Entry public var insets: CGSize = CGSize(width: 10, height: 20)
   @Entry public var overScroll: Int = 20
   

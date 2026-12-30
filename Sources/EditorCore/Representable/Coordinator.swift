@@ -6,6 +6,7 @@
 //
 
 import MarkdownHighlighter
+import MarkdownParsing
 import SwiftUI
 
 extension AttributedEditorView {
@@ -24,6 +25,9 @@ extension AttributedEditorView {
     }
 
     var analysis: (source: String, spans: [StyleSpan])?
+    var tableSnapshot: [MarkdownTable]?
+    var navigatedCell: NSRange?
+    var editedLocation: Int?
     var revision: UInt64 = 0
     var highlighting: Task<Void, Never>?
   }
@@ -36,6 +40,11 @@ extension AttributedEditorView.Coordinator {
   public func textDidChange(_ notification: Notification) {
     guard let textView else { return }
 
+    tableSnapshot = nil
+    navigatedCell = nil
+    let undo = textView.undoManager
+    editedLocation = undo?.isUndoing == true || undo?.isRedoing == true
+      ? nil : textView.selectedRange().location
     /// Update the binding immediately so SwiftUI stays in sync
     parent.text = textView.string
     self.updateTextView()
@@ -46,5 +55,6 @@ extension AttributedEditorView.Coordinator {
 
   // MARK: - Selection Changed
   public func textViewDidChangeSelection(_ notification: Notification) {
+    if textView?.selectedRange() != navigatedCell { navigatedCell = nil }
   }
 }

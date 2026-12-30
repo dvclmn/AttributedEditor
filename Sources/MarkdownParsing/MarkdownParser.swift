@@ -84,7 +84,7 @@ package enum MarkdownParser {
       ))
     }
     if let fence { finish(fence, at: source.endIndex, closing: nil) }
-    return MarkdownDocument(source: source, blocks: blocks)
+    return MarkdownDocument(source: source, blocks: try groupingTables(blocks, in: source))
   }
 
   /// Index the next equal-length delimiter once. Unmatched runs cannot donate

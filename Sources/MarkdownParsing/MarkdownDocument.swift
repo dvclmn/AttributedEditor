@@ -17,6 +17,7 @@ package struct MarkdownDocument: Sendable {
 
   package enum Block: Sendable {
     case line(heading: SourceRange?, content: SourceRange, code: [CodeSpan])
+    case table(MarkdownTable)
     case fence(opening: SourceRange, info: SourceRange, body: SourceRange, closing: SourceRange?)
   }
 

@@ -29,7 +29,7 @@ extension Markdown.Syntax {
       case .link, .image:
         .linkOrImage
 
-      case .horizontalRule:
+      case .horizontalRule, .table:
         .single
 
       case .callout: .callout

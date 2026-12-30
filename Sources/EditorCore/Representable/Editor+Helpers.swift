@@ -13,7 +13,7 @@ import MarkdownHighlighter
 extension AttributedEditorView {
 
   var themeResolver: ThemeResolver {
-    .init(theme: theme, supported: highlighter.supported)
+    .init(theme: theme, supported: highlighter.supported, monospacedFont: monospacedFont)
   }
   
   func configureTextDefaults(

@@ -14,7 +14,7 @@ extension MarkdownTheme {
   func defaultToken(for role: StyleRole) -> StyleToken {
     switch role {
       case .content: StyleToken(colour: .primary)
-      case .syntax: StyleToken(colour: .secondary, font: .monoSpace)
+      case .syntax: StyleToken(colour: .secondary)
       case .metadata: StyleToken(colour: .secondary)
     }
   }

@@ -12,6 +12,8 @@ import SwiftUI
 
 public struct AttributedEditorView: NSViewRepresentable {
   @Environment(\.editorBaseFont) var editorBaseFont
+  @Environment(\.editorMonospacedFont) var monospacedFont
+  @Environment(\.editorTableEditing) var tableEditing
   @Environment(\.font) var swiftUIFont
   @Environment(\.fontResolutionContext) var fontResolutionContext
   @Environment(\.editorOptions) var editorOptions
@@ -65,11 +67,16 @@ extension AttributedEditorView {
     guard let textView = scrollView.documentView as? NSTextView else { return }
 
     let coordinator = context.coordinator
-    let fontChanged = coordinator.appliedFont != font
+    let fontChanged = coordinator.appliedFont != font || coordinator.parent.monospacedFont != monospacedFont
     coordinator.appliedFont = font
     coordinator.parent = self
 
     let sourceChanged = !textView.string.utf8.elementsEqual(text.utf8)
+    if !tableEditing || sourceChanged {
+      coordinator.navigatedCell = nil
+      coordinator.editedLocation = nil
+      coordinator.tableSnapshot = nil
+    }
     if sourceChanged {
       // Undo or external replacement can shorten the note past the old selection.
       let selection = textView.selectedRange()

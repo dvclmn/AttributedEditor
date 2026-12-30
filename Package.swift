@@ -14,6 +14,7 @@ let package = Package(
         "AttributedEditor",
         "EditorCore",
         "MarkdownHighlighter",
+        "MarkdownParsing",
       ],
     )
   ],
@@ -34,6 +35,7 @@ let package = Package(
     .target(
       name: "EditorCore",
       dependencies: [
+        "MarkdownParsing",
         .module(.markdown),
         .extDependency(.coreTools),
       ],

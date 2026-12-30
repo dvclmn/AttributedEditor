@@ -16,8 +16,15 @@ package final class MarkdownHighlighter {
 
   @concurrent
   package static func analyse(_ source: String, syntax: [Markdown.Syntax]) async throws -> [StyleSpan] {
+    try await analysis(source, syntax: syntax).spans
+  }
+
+  @concurrent
+  package static func analysis(
+    _ source: String, syntax: [Markdown.Syntax]
+  ) async throws -> (spans: [StyleSpan], tables: [MarkdownTable]) {
     let document = try MarkdownParser.parse(source)
-    return try StyleSpan.compose(highlight(document, syntax: syntax))
+    return (try StyleSpan.compose(highlight(document, syntax: syntax)), document.tables)
   }
 
   /// The parser always recognises literal regions, even when their colour is disabled.
@@ -55,6 +62,18 @@ package final class MarkdownHighlighter {
       }
     }
 
+    func inlineContent(_ bounds: NSRange, _ code: [MarkdownDocument.CodeSpan]) throws {
+      var cursor = bounds.location
+      for span in code {
+        try inlineRules(cursor..<span.opening.utf16.location)
+        emit(.inlineCode, .leading, span.opening)
+        emit(.inlineCode, .content, span.body)
+        emit(.inlineCode, .trailing, span.closing)
+        cursor = span.closing.utf16.upperBound
+      }
+      try inlineRules(cursor..<bounds.upperBound)
+    }
+
     for block in document.blocks {
       try Task.checkCancellation()
       switch block {
@@ -70,15 +89,19 @@ package final class MarkdownHighlighter {
             emit(kind, .prefix, heading)
             emit(kind, .content, content)
           }
-          var cursor = content.utf16.location
-          for span in code {
-            try inlineRules(cursor..<span.opening.utf16.location)
-            emit(.inlineCode, .leading, span.opening)
-            emit(.inlineCode, .content, span.body)
-            emit(.inlineCode, .trailing, span.closing)
-            cursor = span.closing.utf16.upperBound
+          try inlineContent(content.utf16, code)
+        case .table(let table):
+          func tableRun(_ fragment: Fragment, _ range: NSRange) {
+            guard enabled.contains(.table), range.length > 0 else { return }
+            runs.append(.init(syntax: .table, fragment: fragment, range: range))
           }
-          try inlineRules(cursor..<content.utf16.upperBound)
+          tableRun(.metadata(), table.separator.range)
+          for row in [table.header] + table.rows {
+            try Task.checkCancellation()
+            tableRun(.content, row.range)
+            for pipe in row.pipes { tableRun(.leading, pipe) }
+            for cell in row.cells { try inlineContent(cell.content, cell.code) }
+          }
       }
     }
     return runs

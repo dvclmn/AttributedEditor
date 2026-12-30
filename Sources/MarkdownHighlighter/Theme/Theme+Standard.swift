@@ -35,12 +35,21 @@ extension MarkdownTheme {
         roles.set(.metadata, style: StyleToken(colour: .link))
       }
 
+      Syntax(.table) { roles in
+        roles.set(.content, style: StyleToken(colour: .primary, typeface: .monospaced))
+        roles.set(.syntax, style: StyleToken(colour: .secondary, typeface: .monospaced))
+        roles.set(.metadata, style: StyleToken(colour: .tertiary, typeface: .monospaced))
+      }
+
       Syntax(.codeBlock) { roles in
-        roles.set(.content, style: StyleToken(colour: .brown, font: .monoSpace))
+        roles.set(.syntax, style: StyleToken(colour: .secondary, typeface: .monospaced))
+        roles.set(.metadata, style: StyleToken(colour: .secondary, typeface: .monospaced))
+        roles.set(.content, style: StyleToken(colour: .brown, typeface: .monospaced))
       }
 
       Syntax(.inlineCode) { roles in
-        roles.set(.content, style: StyleToken(colour: .brown, font: .monoSpace))
+        roles.set(.syntax, style: StyleToken(colour: .secondary, typeface: .monospaced))
+        roles.set(.content, style: StyleToken(colour: .brown, typeface: .monospaced))
       }
 
       Syntax(.highlight) { roles in
@@ -74,7 +83,6 @@ extension MarkdownTheme {
           .syntax,
           style: StyleToken(
             colour: .gray,
-            font: [.monoSpace],
             fontScale: scale
           )
         )
