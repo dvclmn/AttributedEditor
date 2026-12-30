@@ -6,12 +6,10 @@
 //
 
 import CoreTools
-//import EnumMacros
 import Foundation
 
 /// The available possible parts, found within Regex Shapes
 /// This loosely relates to `StyleRole`, just more granular
-//@MetaEnum
 public enum Fragment: Sendable, CaseIterable, Hashable {
   case content(ContentKind = .general)
   case syntax(SyntaxKind = .syntaxLeadingPrimary)

@@ -54,7 +54,6 @@ extension Array where Element == SyntaxRun {
   }
 
   func content(for fragment: Fragment, in text: String) -> String? {
-    //  package subscript(fragment: Fragment, source text: String) -> String? {
     guard let run = first(where: { $0.fragment == fragment }) else {
       print("No run for found with Fragment '\(fragment)'")
       return nil

@@ -26,13 +26,11 @@ extension MarkdownTheme {
       }
 
       Syntax(.link) { roles in
-        //        roles.set(.content, style: StyleToken(colour: .grey(0.8)))
         roles.set(.syntax, style: StyleToken(colour: .orange))
         roles.set(.metadata, style: StyleToken(colour: .link))
       }
 
       Syntax(.image) { roles in
-        //        roles.set(.content, style: StyleToken(colour: .grey(0.8)))
         roles.set(.syntax, style: StyleToken(colour: .secondary))
         roles.set(.metadata, style: StyleToken(colour: .link))
       }
@@ -52,26 +50,7 @@ extension MarkdownTheme {
 
       Syntax(.strikethrough) { roles in
         roles.set(.content, style: StyleToken(colour: .gray, decoration: .default))
-        //        roles.set(.syntax, style: StyleToken(colour: .red, font: .monoSpace))
       }
-
-      //      Headings { _, roles in
-      //        roles.set(.content, style: StyleToken(colour: .primary, font: .bold))
-      //      }
-
-      //            Headings { level, roles in
-      //
-      //              switch level {
-      //                case 1:
-      //                  roles.set(.content, style: StyleToken(colour: .primary, fontScale: 2.0))
-      //
-      //                case 2:
-      //                  roles.set(.content, style: StyleToken(colour: .pink, fontScale: 1.5))
-      //
-      //                default: roles.set(.content, style: StyleToken(colour: .green, fontScale: 1.5))
-      //              }
-      //
-      //            }
 
       Headings {
         level,

@@ -46,9 +46,6 @@ extension AttributedEditorView {
     let paraStyle = NSMutableParagraphStyle()
 
     paraStyle.lineSpacing = lineSpacing
-    //    paraStyle.textLists = [
-    //      .init(markerFormat: .circle, options: Int(NSTextList.Options.prependEnclosingMarker.rawValue))
-    //    ]
     return paraStyle
   }
 
@@ -58,13 +55,6 @@ extension AttributedEditorView {
       .foregroundColor: theme.textColour,
       .paragraphStyle: defaultParagraphStyle,
     ]
-  }
-
-  func debugUpdateNSView(_ textView: NSTextView) {
-    DebugString {
-      "SwiftUI triggered `updateNSView` with text change at \(Date.debug)"
-      Divider()
-    }
   }
 
   package func handleLineNumbersIfNeeded(
@@ -88,9 +78,6 @@ extension AttributedEditorView {
       queue: .main
     ) { _ in
       Task { @MainActor in
-        //        print(
-        //          "AttributedEditor's scroll view did scroll/change. Visible rect:  \(scrollView.contentView.documentVisibleRect.debugDescription)"
-        //        )
         scrollView.verticalRulerView?.needsDisplay = true
       }
     }
@@ -102,46 +89,5 @@ extension AttributedEditorView {
     }
     let resolved = swiftUIFont.resolveCompatible(in: fontResolutionContext)
     return resolved.toNSFont
-  }
-
-  //    var font: NSFont {
-  //      let fallback = NSFont.systemFont(ofSize: 7)
-  //      print("Checking font context at \(Date.debug): \(String(describing: fontContext))")
-  //
-  //      guard let fontContext else {
-  //        print("No value for `fontContext`")
-  //        return fallback
-  //      }
-  //      guard #available(macOS 26, iOS 26, *) else {
-  //        print("macOS 26 not available, Falling back to less-preferred default font")
-  //        return fallback
-  //      }
-  //      let resolved = fontContext.font.resolveCompatible(in: fontContext.context)
-  //      return resolved.toNSFont
-  //    }
-
-  func observeTextKitVersionChange(for textView: NSTextView) {
-
-    /// Post a notification when text view is scrolled so line numbers update
-    NotificationCenter.default.addObserver(
-      forName: NSTextView.didSwitchToNSLayoutManagerNotification,
-      object: textView,
-      queue: .main
-    ) { _ in
-      Task { @MainActor in
-        if textView.layoutManager != nil {
-          print("🔶 Switched to TextKit 1 compatibility mode")
-        }
-      }
-    }
-  }
-}
-
-struct FontContext: Equatable {
-  let font: Font
-  let context: Font.Context
-  init(_ font: Font, context: Font.Context) {
-    self.font = font
-    self.context = context
   }
 }

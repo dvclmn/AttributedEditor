@@ -6,10 +6,8 @@
 //
 
 import SwiftUI
-//import MarkdownHighlighter
 
 extension EnvironmentValues {
-//  @Entry public var markdownTheme: Markdown.Theme = .default
   /// Explicit AppKit body font for editing and Markdown styling. When nil,
   /// the editor uses its usual SwiftUI font resolution and fallback.
   @Entry public var editorBaseFont: NSFont? = nil
@@ -22,9 +20,3 @@ extension EnvironmentValues {
   @Entry public var editorOptions: Editor.Options = []
   
 }
-
-//extension View where Self == AttributedEditor {
-//  public func setTheme(_ theme: Markdown.Theme) -> some View {
-//    self.environment(\.markdownTheme, theme)
-//  }
-//}

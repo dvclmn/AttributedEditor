@@ -1,6 +1,5 @@
 // swift-tools-version: 6.3
 
-import CompilerPluginSupport
 import PackageDescription
 
 let package = Package(
@@ -20,11 +19,6 @@ let package = Package(
   ],
   dependencies: [
     .package(url: "https://github.com/dvclmn/ToolKit", from: "0.3.0"),
-    .package(url: "https://github.com/mattmassicotte/nsui", from: "1.3.0"),
-    .package(url: "https://github.com/ChimeHQ/Glyph", branch: "main"),
-    //    .package(url: "https://github.com/ChimeHQ/Rearrange", from: "2.0.0"),
-    //    .package(url: "https://github.com/ChimeHQ/Lowlight", branch: "main"),
-    //    .package(url: "https://github.com/ChimeHQ/ThemePark", branch: "main"),
 
   ],
   targets: [
@@ -42,8 +36,6 @@ let package = Package(
       dependencies: [
         .module(.markdown),
         .extDependency(.coreTools),
-        .extDependency(.nsui),
-        .extDependency(.glyph),
       ],
     ),
 
@@ -86,13 +78,11 @@ extension Target.Dependency {
 }
 
 enum InternalModule {
-  case attributedEditor
   case editorCore
   case markdown
 
   var name: String {
     switch self {
-      case .attributedEditor: return "AttributedEditor"
       case .editorCore: return "EditorCore"
       case .markdown: return "MarkdownHighlighter"
     }
@@ -102,16 +92,12 @@ enum ExternalDependency {
   case coreTools
   case colourTools
   case viewTools
-  case nsui
-  case glyph
 
   var reference: (String, String?) {
     switch self {
       case .coreTools: ("CoreTools", "ToolKit")
       case .colourTools: ("ColourTools", "ToolKit")
       case .viewTools: ("ViewTools", "ToolKit")
-      case .nsui: ("NSUI", nil)
-      case .glyph: ("Glyph", nil)
     }
   }
 }

@@ -7,9 +7,7 @@
 
 import AppKit
 import CoreTools
-//import EnumMacros
 
-//@CaseDetection
 public enum RegexShape: String, Equatable, Hashable, Sendable {
   case single
   case wrap

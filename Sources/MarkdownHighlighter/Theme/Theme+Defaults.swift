@@ -9,9 +9,7 @@ import AppKit
 
 extension MarkdownTheme {
 
-  //  public var font: NSFont { NSFont.systemFont(ofSize: 14) }
   public var textColour: NSColor { NSColor(.primary) }
-//  public var textColour: NSColor { .textColor }
 
   func defaultToken(for role: StyleRole) -> StyleToken {
     switch role {
@@ -20,29 +18,5 @@ extension MarkdownTheme {
       case .metadata: StyleToken(colour: .secondary)
     }
   }
-  
-  
-
-  //  func backgroundStyle(
-  //    for syntax: Markdown.Syntax,
-  //    role: StyleRole
-  //  ) -> StyleToken.BackgroundStyle? {
-  //    switch syntax {
-  //      case .inlineCode:
-  //        return .roundedRect(.pink, cornerRadius: 3)
-  //
-  //      case .codeBlock where role == .content:
-  //        return .roundedRect(.indigo, cornerRadius: 3)
-  //
-  //      default:
-  //        return nil
-  //    }
-  //  }
-  //
-  //  static var basicCodeBackground: CodeBackground { .init() }
 
 }
-
-//extension ColourDescriptor {
-//  static var defaultSyntaxColour: ColourDescriptor { .grey(0.3) }
-//}

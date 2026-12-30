@@ -6,7 +6,6 @@
 //
 
 import CoreTools
-//import EnumMacros
 import SwiftUI
 
 public enum Markdown {}
@@ -14,7 +13,6 @@ public enum Markdown {}
 /// For RegexShape, go to ``Markdown/Syntax/regexShape``
 extension Markdown {
 
-//  @CaseDetection
   public enum Syntax: CaseIterable, Identifiable, Equatable, Hashable, Sendable {
 
     public static var allCases: [Markdown.Syntax] {
@@ -89,7 +87,6 @@ extension Markdown.Syntax {
       case .quoteBlock(let level): "Quote block \(level)"
       case .link: "Link"
       case .image: "Image"
-    //      case .body: "Body"
     }
   }
 
@@ -114,19 +111,6 @@ extension Markdown.Syntax {
     }
   }
 
-  //  public var headerLevel: Int? {
-  //    switch self {
-  //      case .heading1: 1
-  //      case .heading2: 2
-  //      case .heading3: 3
-  //      case .heading4: 4
-  //      case .heading5: 5
-  //      case .heading6: 6
-  //      default: nil
-  //    }
-  //  }
-  
-  
 }
 
 extension Markdown.Syntax {

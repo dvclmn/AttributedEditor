@@ -13,23 +13,12 @@ extension Supported {
       .heading(level: 1),
       .heading(level: 2),
       .heading(level: 3),
-      //      .heading(level: 4),
-      //      .heading(level: 5),
-      //      .heading(level: 6),
 
       .italic,
       .bold,
-      //  .boldItalic,
       .inlineCode,
       .codeBlock,
-      //        .list,
-      //  .quoteBlock,
-      //  .callout,
-      //      .strikethrough,
-      //      .highlight,
-      //      .link,
       .image,
-      //      .horizontalRule,
     ]
 
     let attributes: [NSAttributedString.Key] = [
@@ -38,13 +27,6 @@ extension Supported {
       .font,
       .strikethroughColor,
       .strikethroughStyle,
-      //      .superscript, // superscriptRange, subscriptRange
-      //      .attachment,
-      //      .link,
-      //      .cursor,
-      //      .toolTip
-      //      .textHighlightStyle,
-      //      .textHighlightColorScheme,
     ]
 
     return Supported(

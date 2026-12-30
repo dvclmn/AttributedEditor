@@ -24,7 +24,6 @@ extension MarkdownTheme.HighlightColours {
   /// Colour for the `==` syntax characters
   public var syntax: ColourDescriptor {
     ColourDescriptor.gray
-//    ColourDescriptor.mix(contrastColour, .gray, 0.3, opacity: 0.3)
   }
 
   /// The highlighted text content

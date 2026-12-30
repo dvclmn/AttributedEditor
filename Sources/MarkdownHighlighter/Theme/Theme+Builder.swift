@@ -65,14 +65,3 @@ func Headings(
     return SyntaxRoleDef(syntax, roles: roles)
   }
 }
-
-
-//func Headings(build: (Int, inout StyleRoles) -> Void) -> [SyntaxRoleDef] {
-//  let defs: [SyntaxRoleDef]
-//  for heading in Markdown.Syntax.allHeadings {
-//    guard let level = heading.headingLevel else { continue }
-//    let newDef = SyntaxRoleDef(heading, roles: <#T##StyleRoles#>)
-//    defs.append(<#T##newElement: SyntaxRoleDef##SyntaxRoleDef#>)
-////    Syntax(heading, build: build(level, ))
-//  }
-//}

@@ -46,7 +46,6 @@ extension Supported {
     case fontTraits
     case strikethrough
     case underline
-    //    case highlight
 
   }
 

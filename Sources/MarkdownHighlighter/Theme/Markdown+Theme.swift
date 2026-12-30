@@ -52,7 +52,6 @@ extension MarkdownTheme {
     /// Add strikethrough styles
     attrs.setTextDecoration(for: .strikethrough, token.decoration)
 
-
     return attrs
   }
 
