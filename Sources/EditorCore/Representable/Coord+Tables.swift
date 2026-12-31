@@ -58,7 +58,10 @@ extension AttributedEditorView.Coordinator {
     view.scrollRangeToVisible(range)
   }
 
-  public func textView(_ view: NSTextView, doCommandBy command: Selector) -> Bool {
+  public func textView(
+    _ view: NSTextView,
+    doCommandBy command: Selector
+  ) -> Bool {
     guard parent.tableEditing, !view.hasMarkedText() else { return false }
     let selection = view.selectedRange()
     let navigating = navigatedCell == selection

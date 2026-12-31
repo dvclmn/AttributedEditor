@@ -6,9 +6,9 @@
 //
 
 @_spi(Internal) import CoreTools
-import SwiftUI
 import MarkdownHighlighter
 @_spi(Internal) import StringTools
+import SwiftUI
 
 extension AttributedEditorView {
 
@@ -16,28 +16,34 @@ extension AttributedEditorView {
     .init(
       theme: theme,
       supported: highlighter.supported,
-      monospacedFont: monospacedFont
+      monospacedFont: monospacedFont,
     )
   }
-  
+
   func configureTextDefaults(
     _ textView: NSTextView,
     scrollWidth: CGFloat,
-    context: Context
+    context: Context,
   ) {
     let env = context.environment
+//    let font = NSFont.systemFont(ofSize: 14)
+//    let font = font(context: context)
+
     textView.isEditable = env.isEditable
     context.coordinator.appliedFont = font
     textView.font = font
     textView.typingAttributes = defaultAttributes
     textView.defaultParagraphStyle = defaultParagraphStyle
+//    textView.defaultParagraphStyle = defaultParagraphStyle(context: context)
     textView.textContainer?.containerSize = NSSize(
       width: scrollWidth,
-      height: CGFloat.greatestFiniteMagnitude
+      height: CGFloat.greatestFiniteMagnitude,
     )
   }
 
-  package func setUpScrollView(_ scrollView: NSScrollView) {
+  package func setUpScrollView(
+    _ scrollView: NSScrollView
+  ) {
     scrollView.hasVerticalScroller = true
     scrollView.hasHorizontalScroller = false
     scrollView.autohidesScrollers = true
@@ -51,6 +57,12 @@ extension AttributedEditorView {
     paraStyle.lineSpacing = lineSpacing
     return paraStyle
   }
+//  func defaultParagraphStyle(context: Context) -> NSMutableParagraphStyle {
+//    let style = NSMutableParagraphStyle()
+//
+//    style.lineSpacing = context.environment.lineSpacing
+//    return style
+//  }
 
   package var defaultAttributes: NSTextAttributes {
     return [
@@ -60,13 +72,26 @@ extension AttributedEditorView {
     ]
   }
 
+//  package func handleLineNumbers(
+//    for scrollView: NSScrollView,
+//    textView: NSTextView,
+//  ) {
+//
+//    let rulerView = LineNumberRulerView(textView: textView)
+//    scrollView.verticalRulerView = rulerView
+//    scrollView.hasVerticalRuler = true
+//    scrollView.rulersVisible = true
+//
+//    observeScroll(for: scrollView)
+//  }
+
   package func handleLineNumbersIfNeeded(
     for scrollView: NSScrollView,
     textView: NSTextView,
-    context: Coordinator
+//    coordinator: Coordinator
   ) {
-    if context.hasLineNumbers {
-//    if editorOptions.contains(.lineNumbers) {
+//    if coordinator.hasLineNumbers {
+          if editorOptions.contains(.lineNumbers) {
       let rulerView = LineNumberRulerView(textView: textView)
       scrollView.verticalRulerView = rulerView
       scrollView.hasVerticalRuler = true
@@ -80,7 +105,7 @@ extension AttributedEditorView {
     NotificationCenter.default.addObserver(
       forName: NSView.boundsDidChangeNotification,
       object: scrollView.contentView,
-      queue: .main
+      queue: .main,
     ) { _ in
       Task { @MainActor in
         scrollView.verticalRulerView?.needsDisplay = true
@@ -95,4 +120,12 @@ extension AttributedEditorView {
     let resolved = swiftUIFont.resolveCompatible(in: fontResolutionContext)
     return resolved.toNSFont
   }
+//  func font(context: Context) -> NSFont {
+//    if let editorBaseFont { return editorBaseFont }
+//    guard #available(macOS 26, iOS 26, *), let swiftUIFont else {
+//      return NSFont.systemFont(ofSize: 14)
+//    }
+//    let resolved = swiftUIFont.resolveCompatible(in: context.environment.fontResolutionContext)
+//    return resolved.toNSFont
+//  }
 }

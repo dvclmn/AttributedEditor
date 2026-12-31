@@ -14,7 +14,7 @@ extension AttributedEditorView.Coordinator {
   var defaults: NSTextAttributes { self.parent.defaultAttributes }
   var theme: MarkdownTheme { self.parent.theme }
   var themeResolver: ThemeResolver { self.parent.themeResolver }
-  var font: NSFont { self.parent.font }
+//  var font: NSFont { self.parent.font }
   var hasLineNumbers: Bool { self.parent.editorOptions.contains(.lineNumbers) }
 
   private func apply(
@@ -31,7 +31,7 @@ extension AttributedEditorView.Coordinator {
 
   func updateTextView(
     fontChanged: Bool,
-    context: AttributedEditorView.Context
+//    context: AttributedEditorView.Context
   ) {
     revision += 1
     highlighting?.cancel()

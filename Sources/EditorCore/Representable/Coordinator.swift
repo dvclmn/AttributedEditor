@@ -20,7 +20,9 @@ extension AttributedEditorView {
     var appliedFont: NSFont?
     weak var textView: NSTextView?
 
-    public init(_ view: AttributedEditorView) {
+    public init(
+      _ view: AttributedEditorView
+    ) {
       self.parent = view
     }
 
@@ -47,9 +49,7 @@ extension AttributedEditorView.Coordinator {
       ? nil : textView.selectedRange().location
     /// Update the binding immediately so SwiftUI stays in sync
     self.parent.text = textView.string
-    self.updateTextView(
-      fontChanged: false, context: self.parent.
-    )
+    self.updateTextView(fontChanged: false)
 
     self.logTextKitMode(reason: "textDidChange")
 

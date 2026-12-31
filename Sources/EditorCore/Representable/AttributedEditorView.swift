@@ -11,15 +11,15 @@ import MarkdownHighlighter
 import SwiftUI
 
 public struct AttributedEditorView: NSViewRepresentable {
-//  @Environment(\.editorMaxTextWidth) private var maxTextWidth
-//  @Environment(\.insets) private var insets
+    @Environment(\.editorMaxTextWidth) private var maxTextWidth
+  //  @Environment(\.insets) private var insets
   @Environment(\.editorBaseFont) var editorBaseFont
-//  @Environment(\.editorMonospacedFont) var monospacedFont
-//  @Environment(\.editorTableEditing) var tableEditing
+  @Environment(\.editorMonospacedFont) var monospacedFont
+  @Environment(\.editorTableEditing) var tableEditing
   @Environment(\.font) var swiftUIFont
-//  @Environment(\.fontResolutionContext) var fontResolutionContext
+  @Environment(\.fontResolutionContext) var fontResolutionContext
   @Environment(\.editorOptions) var editorOptions
-//  @Environment(\.lineSpacing) var lineSpacing
+  @Environment(\.lineSpacing) var lineSpacing
 
   @Binding var text: String
 
@@ -59,13 +59,12 @@ extension AttributedEditorView {
     scrollView.documentView = textView
     scrollView.configureColumn(
       maxTextWidth: context.environment.editorMaxTextWidth,
-      insets: context.environment.insets
+      insets: context.environment.insets,
     )
-    handleLineNumbersIfNeeded(
-      for: scrollView,
-      textView: textView,
-      context: context.coordinator
-    )
+
+//    if context.environment.editorOptions.contains(.lineNumbers) {
+      handleLineNumbersIfNeeded(for: scrollView, textView: textView)
+//    }
 
     return scrollView
   }
@@ -74,12 +73,14 @@ extension AttributedEditorView {
   public func updateNSView(_ scrollView: NSScrollView, context: Context) {
     guard let textView = scrollView.documentView as? NSTextView else { return }
 
-    (scrollView as? EditorScrollView)?.configureColumn(
-      maxTextWidth: context.environment.editorMaxTextWidth,
-      insets: context.environment.insets
-    )
+        (scrollView as? EditorScrollView)?.configureColumn(
+          maxTextWidth: context.environment.editorMaxTextWidth,
+          insets: context.environment.insets,
+        )
 
     let coordinator = context.coordinator
+//    let font = NSFont.systemFont(ofSize: 14)
+    //    let font = font(context: context)
     let fontChanged = coordinator.appliedFont != font
     coordinator.appliedFont = font
     coordinator.parent = self
@@ -105,10 +106,7 @@ extension AttributedEditorView {
       textView.typingAttributes = defaultAttributes
     }
     if sourceChanged || fontChanged {
-      coordinator.updateTextView(
-        fontChanged: fontChanged,
-        context: context
-      )
+      coordinator.updateTextView(fontChanged: fontChanged)
     }
   }
 
