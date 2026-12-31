@@ -7,8 +7,8 @@
 
 import AppKit
 import CoreTools
-import StringTools
 import MarkdownHighlighter
+import StringTools
 
 extension AttributedEditorView.Coordinator {
   var defaults: NSTextAttributes { self.parent.defaultAttributes }
@@ -17,20 +17,30 @@ extension AttributedEditorView.Coordinator {
   var font: NSFont { self.parent.font }
   var hasLineNumbers: Bool { self.parent.editorOptions.contains(.lineNumbers) }
 
-  private func apply(_ spans: [StyleSpan], to view: NSTextView) {
+  private func apply(
+    _ spans: [StyleSpan],
+    to view: NSTextView
+  ) {
     view.applyStyles(spans, resolver: themeResolver, defaults: defaults)
+
     if hasLineNumbers {
       view.enclosingScrollView?.verticalRulerView?.needsDisplay = true
       view.needsDisplay = true
     }
   }
 
-  func updateTextView(fontChanged: Bool = false) {
+  func updateTextView(
+    fontChanged: Bool,
+    context: AttributedEditorView.Context
+  ) {
     revision += 1
     highlighting?.cancel()
     // Spans describe the source, independently of the face and point size.
-    if fontChanged, let view = textView, !view.hasMarkedText(),
-      let analysis, view.string.utf8.elementsEqual(analysis.source.utf8)
+    if fontChanged,
+      let view = textView,
+      !view.hasMarkedText(),
+      let analysis,
+      view.string.utf8.elementsEqual(analysis.source.utf8)
     {
       apply(analysis.spans, to: view)
       return

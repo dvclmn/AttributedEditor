@@ -6,8 +6,8 @@
 //
 
 import AppKit
-import CoreTools
 import ColourTools
+import CoreTools
 
 extension MarkdownTheme {
   public enum HighlightColours: String, Sendable {

@@ -13,7 +13,11 @@ import MarkdownHighlighter
 extension AttributedEditorView {
 
   var themeResolver: ThemeResolver {
-    .init(theme: theme, supported: highlighter.supported, monospacedFont: monospacedFont)
+    .init(
+      theme: theme,
+      supported: highlighter.supported,
+      monospacedFont: monospacedFont
+    )
   }
   
   func configureTextDefaults(
@@ -58,9 +62,11 @@ extension AttributedEditorView {
 
   package func handleLineNumbersIfNeeded(
     for scrollView: NSScrollView,
-    textView: NSTextView
+    textView: NSTextView,
+    context: Coordinator
   ) {
-    if editorOptions.contains(.lineNumbers) {
+    if context.hasLineNumbers {
+//    if editorOptions.contains(.lineNumbers) {
       let rulerView = LineNumberRulerView(textView: textView)
       scrollView.verticalRulerView = rulerView
       scrollView.hasVerticalRuler = true

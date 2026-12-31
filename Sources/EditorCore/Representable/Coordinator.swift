@@ -40,16 +40,18 @@ extension AttributedEditorView.Coordinator {
   public func textDidChange(_ notification: Notification) {
     guard let textView else { return }
 
-    tableSnapshot = nil
-    navigatedCell = nil
+    self.tableSnapshot = nil
+    self.navigatedCell = nil
     let undo = textView.undoManager
-    editedLocation = undo?.isUndoing == true || undo?.isRedoing == true
+    self.editedLocation = undo?.isUndoing == true || undo?.isRedoing == true
       ? nil : textView.selectedRange().location
     /// Update the binding immediately so SwiftUI stays in sync
-    parent.text = textView.string
-    self.updateTextView()
+    self.parent.text = textView.string
+    self.updateTextView(
+      fontChanged: false, context: self.parent.
+    )
 
-    logTextKitMode(reason: "textDidChange")
+    self.logTextKitMode(reason: "textDidChange")
 
   }
 

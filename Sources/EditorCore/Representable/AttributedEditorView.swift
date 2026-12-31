@@ -11,24 +11,24 @@ import MarkdownHighlighter
 import SwiftUI
 
 public struct AttributedEditorView: NSViewRepresentable {
-  @Environment(\.editorMaxTextWidth) private var maxTextWidth
-  @Environment(\.insets) private var insets
+//  @Environment(\.editorMaxTextWidth) private var maxTextWidth
+//  @Environment(\.insets) private var insets
   @Environment(\.editorBaseFont) var editorBaseFont
-  @Environment(\.editorMonospacedFont) var monospacedFont
-  @Environment(\.editorTableEditing) var tableEditing
+//  @Environment(\.editorMonospacedFont) var monospacedFont
+//  @Environment(\.editorTableEditing) var tableEditing
   @Environment(\.font) var swiftUIFont
-  @Environment(\.fontResolutionContext) var fontResolutionContext
+//  @Environment(\.fontResolutionContext) var fontResolutionContext
   @Environment(\.editorOptions) var editorOptions
-  @Environment(\.lineSpacing) var lineSpacing
+//  @Environment(\.lineSpacing) var lineSpacing
 
   @Binding var text: String
 
   var highlighter: MarkdownHighlighter
   var theme: MarkdownTheme
-  
+
   public init(
     text: Binding<String>,
-    theme: MarkdownTheme = .default
+    theme: MarkdownTheme = .default,
   ) {
     self._text = text
     self.highlighter = MarkdownHighlighter()
@@ -53,31 +53,39 @@ extension AttributedEditorView {
     configureTextDefaults(
       textView,
       scrollWidth: scrollView.contentSize.width,
-      context: context
+      context: context,
     )
     context.coordinator.logTextKitMode(reason: "makeNSView")
     scrollView.documentView = textView
-    scrollView.configureColumn(maxTextWidth: maxTextWidth, insets: insets)
-    handleLineNumbersIfNeeded(for: scrollView, textView: textView)
+    scrollView.configureColumn(
+      maxTextWidth: context.environment.editorMaxTextWidth,
+      insets: context.environment.insets
+    )
+    handleLineNumbersIfNeeded(
+      for: scrollView,
+      textView: textView,
+      context: context.coordinator
+    )
 
     return scrollView
   }
 
-  // MARK: - SwiftUI Updated
-  /// This is for communicating changes from SwiftUI back to AppKit
-
+  /// Communicate changes from SwiftUI back to AppKit
   public func updateNSView(_ scrollView: NSScrollView, context: Context) {
     guard let textView = scrollView.documentView as? NSTextView else { return }
 
-    (scrollView as? EditorScrollView)?.configureColumn(maxTextWidth: maxTextWidth, insets: insets)
+    (scrollView as? EditorScrollView)?.configureColumn(
+      maxTextWidth: context.environment.editorMaxTextWidth,
+      insets: context.environment.insets
+    )
 
     let coordinator = context.coordinator
-    let fontChanged = coordinator.appliedFont != font || coordinator.parent.monospacedFont != monospacedFont
+    let fontChanged = coordinator.appliedFont != font
     coordinator.appliedFont = font
     coordinator.parent = self
 
     let sourceChanged = !textView.string.utf8.elementsEqual(text.utf8)
-    if !tableEditing || sourceChanged {
+    if !context.environment.editorTableEditing || sourceChanged {
       coordinator.navigatedCell = nil
       coordinator.editedLocation = nil
       coordinator.tableSnapshot = nil
@@ -97,45 +105,14 @@ extension AttributedEditorView {
       textView.typingAttributes = defaultAttributes
     }
     if sourceChanged || fontChanged {
-      coordinator.updateTextView(fontChanged: fontChanged)
+      coordinator.updateTextView(
+        fontChanged: fontChanged,
+        context: context
+      )
     }
   }
 
   public func makeCoordinator() -> Coordinator {
     Coordinator(self)
-  }
-}
-
-private final class EditorScrollView: NSScrollView {
-  private var maxTextWidth: CGFloat?
-  private var insets: CGSize?
-
-  func configureColumn(maxTextWidth: CGFloat?, insets: CGSize) {
-    guard self.maxTextWidth != maxTextWidth || self.insets != insets else { return }
-    self.maxTextWidth = maxTextWidth
-    self.insets = insets
-    updateColumn()
-  }
-
-  override func layout() {
-    super.layout()
-    updateColumn()
-  }
-
-  private func updateColumn() {
-    guard let insets, let textView = documentView as? NSTextView,
-          let container = textView.textContainer else { return }
-
-    // Keep the minimum margins as line padding. Only the surplus width
-    // becomes a text container inset, leaving the document full width.
-    if container.lineFragmentPadding != insets.width {
-      container.lineFragmentPadding = insets.width
-    }
-    let available = contentView.bounds.width - 2 * insets.width
-    let extra = maxTextWidth.map { max(0, available - $0) } ?? 0
-    let inset = CGSize(width: extra / 2, height: insets.height)
-    if textView.textContainerInset != inset {
-      textView.textContainerInset = inset
-    }
   }
 }
