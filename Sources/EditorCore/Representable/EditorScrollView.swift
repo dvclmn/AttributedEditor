@@ -8,6 +8,13 @@
 import SwiftUI
 
 final class EditorScrollView: NSScrollView {
+  weak var inspectedCoordinator: AttributedEditorView.Coordinator?
+
+  override func reflectScrolledClipView(_ clipView: NSClipView) {
+    super.reflectScrolledClipView(clipView)
+    inspectedCoordinator?.refreshInspection(scrollOnly: true)
+  }
+
   private var maxTextWidth: CGFloat?
   private var insets: CGSize?
 
@@ -21,6 +28,7 @@ final class EditorScrollView: NSScrollView {
   override func layout() {
     super.layout()
     updateColumn()
+    inspectedCoordinator?.refreshInspection()
   }
 
   private func updateColumn() {

@@ -34,38 +34,57 @@ extension AttributedEditorView.Coordinator {
 //    context: AttributedEditorView.Context
   ) {
     revision += 1
-    highlighting?.cancel()
+    if let highlighting {
+      highlighting.cancel()
+      record("Cancel requested for r\(revision - 1)")
+      self.highlighting = nil
+    }
     // Spans describe the source, independently of the face and point size.
     if fontChanged,
       let view = textView,
       !view.hasMarkedText(),
       let analysis,
-      view.string.utf8.elementsEqual(analysis.source.utf8)
+      view.string.utf8.elementsEqual(analysis.document.source.utf8)
     {
       apply(analysis.spans, to: view)
+      transition("Restyled from cache · main")
       return
     }
     analysis = nil
     let syntax = parent.highlighter.supported.syntax
-    highlighting = Task { [weak self, revision] in
+    transition(fontChanged ? "Queued · font" : "Debouncing · 100 ms")
+    highlighting = Task(name: "Markdown r\(revision)") { [weak self, revision] in
+      defer {
+        if self?.revision == revision { self?.highlighting = nil }
+      }
       do {
         if !fontChanged {
           try await Task.sleep(for: .milliseconds(100))
         }
         try Task.checkCancellation()
-        guard let view = self?.textView, !view.hasMarkedText() else { return }
+        guard let view = self?.textView else { return }
+        guard !view.hasMarkedText() else {
+          self?.transition("Skipped · marked text")
+          return
+        }
+        self?.transition("Parse + compose · concurrent")
         let source = view.string
-        let (spans, tables) = try await MarkdownHighlighter.analysis(source, syntax: syntax)
+        let result = try await MarkdownHighlighter.snapshot(source, syntax: syntax)
         try Task.checkCancellation()
         guard let self, self.revision == revision, self.textView === view,
           !view.hasMarkedText(), view.string.utf8.elementsEqual(source.utf8)
-        else { return }
-        self.tableSnapshot = tables
-        self.analysis = (source, spans)
-        self.apply(spans, to: view)
+        else {
+          if self?.revision == revision { self?.transition("Discarded · source, view or composition changed") }
+          return
+        }
+        self.tableSnapshot = result.tables
+        self.analysis = result
+        self.apply(result.spans, to: view)
+        self.transition(view.textContentStorage?.textStorage == nil ? "No TextKit 2 storage" : "Applied · main")
       } catch is CancellationError {
         return
       } catch {
+        if self?.revision == revision { self?.transition("Analysis failed") }
         print("Error building styles: \(error)")
       }
     }

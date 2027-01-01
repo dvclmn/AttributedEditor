@@ -23,8 +23,24 @@ package final class MarkdownHighlighter {
   package static func analysis(
     _ source: String, syntax: [Markdown.Syntax]
   ) async throws -> (spans: [StyleSpan], tables: [MarkdownTable]) {
+    let result = try await snapshot(source, syntax: syntax)
+    return (result.spans, result.tables)
+  }
+
+  package struct Snapshot: Sendable {
+    package let document: MarkdownDocument
+    package let spans: [StyleSpan]
+    package let tables: [MarkdownTable]
+  }
+
+  @concurrent
+  package static func snapshot(_ source: String, syntax: [Markdown.Syntax]) async throws -> Snapshot {
     let document = try MarkdownParser.parse(source)
-    return (try StyleSpan.compose(highlight(document, syntax: syntax)), document.tables)
+    return Snapshot(
+      document: document,
+      spans: try StyleSpan.compose(highlight(document, syntax: syntax)),
+      tables: document.tables
+    )
   }
 
   /// The parser always recognises literal regions, even when their colour is disabled.

@@ -26,7 +26,10 @@ extension AttributedEditorView {
       self.parent = view
     }
 
-    var analysis: (source: String, spans: [StyleSpan])?
+    var analysis: MarkdownHighlighter.Snapshot?
+    var phase = "Idle"
+    var refreshQueued = false
+    var needsInspectionDetails = false
     var tableSnapshot: [MarkdownTable]?
     var navigatedCell: NSRange?
     var editedLocation: Int?
@@ -58,6 +61,7 @@ extension AttributedEditorView.Coordinator {
 
   // MARK: - Selection Changed
   public func textViewDidChangeSelection(_ notification: Notification) {
+    refreshInspection()
     if textView?.selectedRange() != navigatedCell { navigatedCell = nil }
   }
 }

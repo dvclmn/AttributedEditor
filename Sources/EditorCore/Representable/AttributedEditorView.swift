@@ -11,7 +11,8 @@ import MarkdownHighlighter
 import SwiftUI
 
 public struct AttributedEditorView: NSViewRepresentable {
-    @Environment(\.editorMaxTextWidth) private var maxTextWidth
+  @Environment(\.editorInspection) var inspection
+  @Environment(\.editorMaxTextWidth) private var maxTextWidth
   //  @Environment(\.insets) private var insets
   @Environment(\.editorBaseFont) var editorBaseFont
   @Environment(\.editorMonospacedFont) var monospacedFont
@@ -88,6 +89,8 @@ extension AttributedEditorView {
     let fontChanged = coordinator.appliedFont != font
     coordinator.appliedFont = font
     coordinator.parent = self
+    (scrollView as? EditorScrollView)?.inspectedCoordinator = inspection == nil ? nil : coordinator
+    coordinator.refreshInspection()
 
     let sourceChanged = !textView.string.utf8.elementsEqual(text.utf8)
     if !context.environment.editorTableEditing || sourceChanged {

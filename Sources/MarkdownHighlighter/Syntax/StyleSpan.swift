@@ -5,6 +5,10 @@ import Foundation
 /// A disjoint stretch of text and its active layers, outermost first.
 package struct StyleSpan: Sendable {
   package let range: NSRange
+  package var layerNames: [String] {
+    layers.map { "\($0.syntax.name) · \($0.fragment.name)" }
+  }
+
   let layers: [SyntaxRun]
 
   static func compose(_ runs: MarkdownRuns) throws -> [Self] {

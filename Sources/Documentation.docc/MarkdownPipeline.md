@@ -43,3 +43,19 @@ The current subset handles top-level fences, ATX heading prefixes and same-line 
 - Measure parsing, conversion, composition and TextKit time separately. Cache semantic results for appearance changes and restrict attribute writes to changed regions, including formerly styled text.
 - Reparse from a safe boundary until block state and source agree again. Deleting a closing fence can invalidate the entire suffix.
 - Consider deferring offscreen work after measuring layout and scrolling with changing font sizes.
+
+## Inspecting a keystroke in SumBuddy
+
+In a Debug build, press Option–Command–I. Try a heading containing inline code, then delete and restore the closing backtick. Put the caret on the first character inside the code.
+
+- **Lines** shows the UTF-16 range of each visible visual line, then the ranges and layers of the composed style spans it intersects. A wrapped span can appear on multiple lines with the same full range. Hover for more detail. Orange indicates that there is no usable snapshot.
+- **Tree** shows the parser's actual blocks. Expand the heading to see the marker, content and code. Bold and italic are inline highlighter rules, so look for their layers in Lines or Trace. Headings do not own subsequent paragraphs in this parser.
+- **Trace** probes the character to the right of a caret or the spans touching a non-empty selection. It shows the first selection in detail, up to 30 spans, and keeps the last 40 events. A revision counts highlight requests, including font changes. Type rapidly to see cancellation requests, then change font to see cache reuse. The execution labels describe actor boundaries, not sampled thread IDs.
+
+Try editing a table cell, pressing Tab and undoing. A command arriving before highlighting finishes may cause a synchronous table cache fill. The alignment event counts proposed row edits. A zero means the formatter found nothing to change. The InfoBar counts whitespace-separated words including Markdown punctuation, Swift characters and encoded units for the accepted source.
+
+### Hosting the inspector
+
+Import EditorCore and keep an optional `@State private var inspection: EditorInspection?` per editor. Apply `.editorInspector(inspection)` directly around the editor, keeping both columns at the same top edge. Set the state to `EditorInspection()` to open or nil to close. A host using ViewKit can put `EditorStatistics(inspection)` in its InfoBar after unwrapping the state.
+
+The inspector shares the accepted parser document and composed spans. TextKit 2 supplies visual line fragments, including soft wraps. AppKit converts their midpoints to scroll-view coordinates and coalesces updates on the main queue. SwiftUI positions labels in a clipped column without feeding measurements back into the editor. The existing line-number ruler accesses the legacy layout manager and can disable this geometry. Leave that ruler off when inspecting lines.

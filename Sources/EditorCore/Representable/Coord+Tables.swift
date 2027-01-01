@@ -18,6 +18,7 @@ extension AttributedEditorView.Coordinator {
     guard parent.tableEditing, view.isEditable, !view.hasMarkedText(),
       view.selectedRanges.count == 1, selection.location != NSNotFound else { return nil }
     if tableSnapshot == nil {
+      record("Table cache miss · parse on main")
       tableSnapshot = try? MarkdownTable.tables(in: view.string)
     }
     return tableSnapshot?.first {
@@ -62,6 +63,7 @@ extension AttributedEditorView.Coordinator {
     _ view: NSTextView,
     doCommandBy command: Selector
   ) -> Bool {
+    record(NSStringFromSelector(command))
     guard parent.tableEditing, !view.hasMarkedText() else { return false }
     let selection = view.selectedRange()
     let navigating = navigatedCell == selection
@@ -128,6 +130,7 @@ extension AttributedEditorView.Coordinator {
     guard let edits = table.alignmentEdits(in: source, appendingRow: append),
       let bounds = Range(table.range, in: source) else { return nil }
     editedLocation = nil
+    record(append ? "Append row · \(edits.count) edits" : "Align · \(edits.count) edits")
     guard !edits.isEmpty else { return table }
     let replacement = NSMutableString(string: String(source[bounds]))
     for edit in edits.reversed() {
