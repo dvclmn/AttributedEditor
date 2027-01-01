@@ -12,11 +12,16 @@ extension View {
 }
 
 private enum Mode: String, CaseIterable {
-  case lines = "Lines", tree = "Tree", trace = "Trace"
+  case lines = "Lines"
+  case tree = "Tree"
+  case trace = "Trace"
 }
 
 private enum Detail: String, CaseIterable {
-  case ranges = "UTF-16 ranges", layers = "Style layers", settings = "Settings", events = "Events"
+  case ranges = "UTF-16 ranges"
+  case layers = "Style layers"
+  case settings = "Settings"
+  case events = "Events"
 }
 
 private struct InspectorLayout: ViewModifier {
@@ -38,10 +43,12 @@ private struct InspectorLayout: ViewModifier {
           .fixedSize()
           Menu {
             ForEach(Detail.allCases, id: \.self) { detail in
-              Toggle(detail.rawValue, isOn: Binding(
-                get: { details.contains(detail) },
-                set: { if $0 { details.insert(detail) } else { details.remove(detail) } }
-              ))
+              Toggle(
+                detail.rawValue,
+                isOn: Binding(
+                  get: { details.contains(detail) },
+                  set: { if $0 { details.insert(detail) } else { details.remove(detail) } },
+                ),)
             }
           } label: {
             Label("Show details", systemImage: "slider.horizontal.3")
@@ -225,7 +232,9 @@ private struct BlockInspector: View {
             ForEach(code.indices, id: \.self) { i in
               label("Inline code", code[i].body.utf16)
             }
-          } label: { Text(title).lineLimit(1) }
+          } label: {
+            Text(title).lineLimit(1)
+          }
         }
       case let .fence(opening, info, body, closing):
         DisclosureGroup {
