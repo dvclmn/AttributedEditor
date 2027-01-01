@@ -127,6 +127,15 @@ extension Markdown.Syntax {
       case .list: return nil
       case .quoteBlock: return nil
 
+      case .htmlComment:
+        return Regex(
+          #/
+          (?<leading><!--)
+          (?<content>(?:[\n])+?)
+          (?<trailing>-->)
+          /#
+        )
+
     }
   }
 }

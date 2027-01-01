@@ -62,9 +62,13 @@ extension AttributedEditorView {
       insets: context.environment.insets,
     )
 
-//    if context.environment.editorOptions.contains(.lineNumbers) {
-      handleLineNumbersIfNeeded(for: scrollView, textView: textView)
-//    }
+    if context.environment.editorOptions.contains(.lineNumbers) {
+      let rulerView = LineNumberRulerView(textView: textView)
+      scrollView.verticalRulerView = rulerView
+      scrollView.hasVerticalRuler = true
+      scrollView.rulersVisible = true
+    }
+    observeScroll(for: scrollView)
 
     return scrollView
   }

@@ -17,6 +17,7 @@ extension Supported {
       .italic,
       .bold,
       .inlineCode,
+      .htmlComment,
       .codeBlock,
       .table,
       .image,

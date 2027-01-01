@@ -11,8 +11,7 @@ extension Markdown.Syntax {
 
   var regexShape: RegexShape {
     switch self {
-      case .heading,
-        .quoteBlock, .list:
+      case .heading, .quoteBlock, .list:
         .prefix
 
       case .bold,
@@ -20,7 +19,8 @@ extension Markdown.Syntax {
         .boldItalic,
         .inlineCode,
         .strikethrough,
-        .highlight:
+        .highlight,
+        .htmlComment:
         .wrap
 
       case .codeBlock:

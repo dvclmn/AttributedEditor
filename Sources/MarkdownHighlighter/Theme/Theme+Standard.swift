@@ -61,6 +61,11 @@ extension MarkdownTheme {
         roles.set(.content, style: StyleToken(colour: .gray, decoration: .default))
       }
 
+      Syntax(.htmlComment) { roles in
+        roles.set(.syntax, style: StyleToken(colour: .secondary, typeface: .monospaced))
+        roles.set(.content, style: StyleToken(colour: .secondary, typeface: .monospaced))
+      }
+
       Headings {
         level,
         roles in
