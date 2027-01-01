@@ -48,7 +48,7 @@ extension MarkdownParser {
   /// Group only ordinary lines. A fence (including an unfinished one) already
   /// owns its contents, and a heading cannot accidentally become a cell.
   static func groupingTables(
-    _ blocks: [MarkdownDocument.Block], in source: String
+    _ blocks: [MarkdownDocument.Block], in source: String,
   ) throws -> [MarkdownDocument.Block] {
     var result: [MarkdownDocument.Block] = []
     var i = 0
@@ -117,8 +117,10 @@ extension MarkdownParser {
       let content = NSRange(text.startIndex..<text.endIndex, in: source)
       let spanStart = span
       while span < code.count, code[span].closing.utf16.upperBound <= content.upperBound { span += 1 }
-      cells.append(.init(range: NSRange(start..<end, in: source), content: content,
-                         text: text, code: Array(code[spanStart..<span])))
+      cells.append(
+        .init(
+          range: NSRange(start..<end, in: source), content: content,
+          text: text, code: Array(code[spanStart..<span]),))
     }
     for pipe in pipes.dropFirst(leading ? 1 : 0) {
       appendCell(to: pipe)
@@ -126,8 +128,10 @@ extension MarkdownParser {
     }
     if !trailing { appendCell(to: line.endIndex) }
     guard !cells.isEmpty else { return nil }
-    return .init(range: bounds.utf16, cells: cells, pipes: pipes.map {
-      NSRange(location: $0.utf16Offset(in: source), length: 1)
-    })
+    return .init(
+      range: bounds.utf16, cells: cells,
+      pipes: pipes.map {
+        NSRange(location: $0.utf16Offset(in: source), length: 1)
+      },)
   }
 }

@@ -45,7 +45,8 @@ extension AttributedEditorView.Coordinator {
     self.tableSnapshot = nil
     self.navigatedCell = nil
     let undo = textView.undoManager
-    self.editedLocation = undo?.isUndoing == true || undo?.isRedoing == true
+    self.editedLocation =
+      undo?.isUndoing == true || undo?.isRedoing == true
       ? nil : textView.selectedRange().location
     /// Update the binding immediately so SwiftUI stays in sync
     self.parent.text = textView.string

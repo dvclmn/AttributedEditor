@@ -24,7 +24,7 @@ public struct Supported {
 
   public init(
     syntax: [Markdown.Syntax],
-    attributes: [NSAttributedString.Key] = []
+    attributes: [NSAttributedString.Key] = [],
   ) {
     self.syntax = syntax
     self.textAttributes = attributes
